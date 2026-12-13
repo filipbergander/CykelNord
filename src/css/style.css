@@ -100,3 +100,45 @@ header {
     text-decoration: none;
     color: var(--color-dark);
 }
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-picture {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+}
+
+.site-footer {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 25px;
+    padding: 64px 120px;
+    background-color: var(--color-slate);
+    color: var(--color-surface);
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: var(--color-surface);
+}
+
+.footer-nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    text-decoration: none;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-div {
+    display: flex;
+    flex-direction: column;
+}

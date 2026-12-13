@@ -20,11 +20,11 @@
 </head>
 
 <body>
-    <header>
-        <a href="index.html"><img src="images/logo/logotyp.png" aria-current="page" alt="CykelNord logotyp" id="logo"></a>
+    <header class="site-header">
+        <a href="index.html" aria-current="page" class="site-logo"><img src="images/logo/logotyp.png" alt="CykelNord - Startsida" id="logo"></a>
         <nav class="main-nav" aria-label="Huvudmeny">
             <ul>
-                <li><a href="index.html">Cykelresor & turer</a></li>
+                <li><a href="cykelresor.html">Cykelresor &amp; turer</a></li>
                 <li><a href="inspiration.html">Inspiration</a></li>
                 <li><a href="news.html">Nyheter</a></li>
                 <li><a href="about.html">Om oss</a></li>
@@ -32,14 +32,48 @@
             </ul>
         </nav>
     </header>
-    <hero>
-        <picutre>
+    <main>
+        <section class="hero">
+            <picture class="hero-picture">
+                <div class="hero-overlay">
 
-        </picutre>
-        <h1>Cykelresor och cykelturer i Sverige och Europa</h1>
-        <p></p>
-    </hero>
-    <footer>
+                </div>
+                <source media="(max-width: 767px)" srcset="images/hero/hero-mobile.webp" type="image/webp">
+                <source media="(max-width: 767px)" srcset="images/hero/hero-mobile.jpg" type="image/jpeg">
+
+                <source srcset="images/hero/hero-desktop.webp" type="image/webp">
+                <img src="images/hero/hero-desktop.jpg" alt="" class="hero-picture" width="1440" height="520" fetchpriority="high" loading="eager">
+            </picture>
+            <div>
+                <h1>Cykelresor och cykelturer i Sverige och Europa</h1>
+                <p>Upptäck guidade turer på landsväg, gravel och MTB eller lär dig serva din egen cykel i vår mekarskola.</p>
+                <a href="cykelresor.html" class="btn btn-primary">Utforska våra resor</a>
+            </div>
+
+            <p></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-div">
+            <h3>CykelNord<span>.</span></h3>
+            <p>CykelNord</p>
+        </div>
+
+        <div class="footer-div">
+            <h3>Utforska</h3>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="cykelresor.html">Cykelresor &amp; turer</a></li>
+                    <li><a href="inspiration.html">Inspiration</a></li>
+                    <li><a href="news.html">Nyheter</a></li>
+                </ul>
+            </nav>
+
+        </div>
+        <div class="footer-div">
+            <h3></h3>
+        </div>
 
     </footer>
 </body>
