@@ -1,0 +1,102 @@
+:root {
+    /* Bakgrundsfärger och borders*/
+    --color-bg: #F8F9FA;
+    --color-surface: #FFFFFF;
+    --color-border: #E5E7EB;
+    /* Textfärger*/
+    --color-dark: #1E2026;
+    --color-slate: #545863;
+    /* Accentfärg*/
+    --color-accent: #F96E46;
+    /* Primärknappen */
+    --color-highlight: #F9C846;
+    /* Etiketter för mtb, gravel och lvg */
+    /* Typsnitt */
+    --font-heading: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    /* Typografiskala (16px = 1rem) */
+    --text-h1: clamp(2.125rem, 4vw, 3rem);
+    /* 34px mobil → 48px desktop */
+    --text-h2: 1.75rem;
+    /* 28px */
+    --text-h3: 1.5rem;
+    /* 24px */
+    --text-h4: 1.375rem;
+    /* 22px */
+    --text-h5: 1.25rem;
+    /* 20px */
+    --text-h6: 1.125rem;
+    /* 18px */
+    --text-body: 1.125rem;
+    /* 18px */
+    --text-ui: 1rem;
+    /* 16px (knappar, meny, formulär) */
+    --text-meta: 0.875rem;
+    /* 14px (distans, höjdmeter, nivå) */
+    --text-caption: 0.75rem;
+    /* 12px (bildtext) */
+    /* Radavstånd */
+    --lineheight-heading: 1.15;
+    --lineheight-body: 1.5;
+    /* Layout & avstånd */
+    --container-max: 1200px;
+    --container-pad: 1.5rem;
+    /* 24px desktop */
+    --section-pad: 4rem;
+    /* 64px desktop */
+    --gap: 1.5rem;
+    /* 24px mellan kort/kolumner */
+    /* Rundade hörn och skuggor */
+    --radius-sm: 6px;
+    /* Knappar & inputfält */
+    --radius-md: 8px;
+    /* Kort & bilder */
+    --boxshadow-card: 0 0 7px 2px rgba(30, 32, 38, 0.25);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-dark);
+    background-color: var(--color-bg);
+}
+
+h1 {
+    font-size: var(--text-h1);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    line-height: var(--lineheight-heading);
+}
+
+header {
+    display: flex;
+    height: 80px;
+    background-color: var(--color-surface);
+    padding: 0 120px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    text-decoration: none;
+    gap: 29px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-dark);
+}
