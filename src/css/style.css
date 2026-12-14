@@ -16,7 +16,7 @@
     /* Typografiskala (16px = 1rem) */
     --text-h1: clamp(2.125rem, 4vw, 3rem);
     /* 34px mobil → 48px desktop */
-    --text-h2: 1.75rem;
+    --text-h2: 2.5rem;
     /* 28px */
     --text-h3: 1.5rem;
     /* 24px */
@@ -59,7 +59,6 @@ body {
     font-size: var(--text-body);
     line-height: var(--leading-body);
     color: var(--color-dark);
-    background-color: var(--color-bg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -80,6 +79,26 @@ h5,
 h6 {
     font-family: var(--font-heading);
     line-height: var(--lineheight-heading);
+}
+
+h2 {
+    font-size: var(--text-h2);
+}
+
+h3 {
+    font-size: var(--text-h3);
+}
+
+h4 {
+    font-size: var(--text-h4);
+}
+
+h5 {
+    font-size: var(--text-h5);
+}
+
+h6 {
+    font-size: var(--text-h6);
 }
 
 
@@ -201,7 +220,6 @@ header {
 
 main {
     flex: 1;
-    min-height: 100%;
 }
 
 .home-content {
@@ -209,29 +227,57 @@ main {
     max-width: var(--container-max);
 }
 
-.intro {
-    display: flex;
-    width: 70%;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 1rem;
+.about-intro {
+    background-color: var(--color-bg);
 }
 
-.intro-container {
-    display: flex;
-    flex-direction: column;
-    padding: 4rem 7.5rem;
-    gap: 0rem;
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 4rem var(--container-pad);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+}
+
+.footer-top {
+    align-items: start;
+    padding-bottom: 2rem;
 }
 
 .eyebrow {
-    font-family: var(--font-text);
+    font-family: var(--font-body);
     color: var(--color-slate);
     font-size: var(--text-meta);
     font-weight: 700;
-    line-height: 125%;
+    line-height: 1.25;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.section-dark {
+    background-color: var(--color-dark);
+    color: var(--color-surface);
+}
+
+.section-dark .eyebrow {
+    color: var(--color-highlight);
+}
+
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+    color: var(--color-surface);
+}
+
+.rounded-img {
+    width: 100%;
+    border-radius: var(--radius-md);
 }
 
 .text-link {
@@ -247,6 +293,9 @@ main {
     color: var(--color-slate);
 }
 
+
+/* Korten med bilder och information */
+
 .section-cards {
     margin-top: 1.5rem;
 }
@@ -255,6 +304,19 @@ main {
 .card-body>.btn {
     align-self: flex-start;
 }
+
+.card-body h2,
+.card-body h3,
+.card-body p {
+    margin-bottom: 0;
+}
+
+.card-body>.btn {
+    margin-top: auto;
+}
+
+
+/* Sidfoten i kortet */
 
 .card-footer {
     display: flex;
@@ -265,6 +327,9 @@ main {
     padding-top: 0.5rem;
 }
 
+
+/* Prisdetaljer */
+
 .card-price {
     font-family: var(--font-heading);
     font-size: var(--text-h4);
@@ -272,10 +337,63 @@ main {
     color: var(--color-dark);
 }
 
-.card-body h2,
-.card-body h3,
-.card-body p {
-    margin-bottom: 0;
+
+/* Mekarskola & datumlista */
+
+.workshop-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.workshop-dates h3 {
+    margin-bottom: 1rem;
+}
+
+.date-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.date-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 1rem;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+}
+
+.date-item h4 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.date-item time {
+    flex: 0 0 4.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-h6);
+    font-weight: 700;
+    color: var(--color-highlight);
+}
+
+.date-item .meta-text {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-surface);
+    text-align: right;
 }
 
 
@@ -302,12 +420,6 @@ main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gap);
-}
-
-.container {
-    margin: 0 auto;
-    width: 100%;
-    max-width: var(--container-max);
 }
 
 
@@ -367,6 +479,27 @@ main {
 }
 
 @media (max-width: 768px) {
+    .workshop-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .date-item {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: 0.25rem 1rem;
+        align-items: start;
+    }
+    .date-item time {
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+    .date-item .meta-text {
+        grid-column: 2;
+        text-align: left;
+    }
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
     .footer-grid {
         grid-template-columns: 1fr;
     }
