@@ -6,12 +6,11 @@
     /* Textfärger*/
     --color-dark: #1E2026;
     --color-slate: #545863;
-    /* Accentfärg*/
+    /* Accentfärg och primärknappen*/
     --color-accent: #F96E46;
-    /* Primärknappen */
-    --color-highlight: #F9C846;
     /* Etiketter för mtb, gravel och lvg */
-    /* Typsnitt */
+    --color-highlight: #F9C846;
+    /* Typsnitten */
     --font-heading: 'Barlow Condensed', sans-serif;
     --font-body: 'Inter', sans-serif;
     /* Typografiskala (16px = 1rem) */
