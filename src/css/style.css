@@ -165,7 +165,7 @@ header {
     margin-bottom: 1rem;
 }
 
-.btn-primary {
+.btn {
     display: inline-block;
     padding: 0.75rem 1.5rem;
     background-color: var(--color-accent);
@@ -176,8 +176,24 @@ header {
     transition: all 0.15s ease-in-out;
 }
 
+.btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+}
+
 .btn-primary:hover {
     background-color: var(--color-highlight);
+}
+
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-dark);
+    border: var(--color-slate) solid 2px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-dark);
+    color: var(--color-surface);
 }
 
 
@@ -186,6 +202,36 @@ header {
 main {
     flex: 1;
     min-height: 100%;
+}
+
+.home-content {
+    margin: 0 auto;
+    max-width: var(--container-max);
+}
+
+.intro {
+    display: flex;
+    width: 70%;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.intro-container {
+    display: flex;
+    flex-direction: column;
+    padding: 4rem 7.5rem;
+    gap: 0rem;
+}
+
+.eyebrow {
+    font-family: var(--font-text);
+    color: var(--color-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 125%;
+    letter-spacing: 0.0825em;
+    text-transform: uppercase;
 }
 
 
