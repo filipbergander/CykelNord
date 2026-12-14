@@ -26,7 +26,8 @@
         <nav class="main-nav" aria-label="Huvudmeny">
             <ul>
                 <li><a href="index.html">Hem</a></li>
-                <li class="current_page_item"><a href="cyclingtrips.html" aria-current="page">Cykelresor &amp; turer</a></li>
+                <li class="current_page_item"><a href="cyclingtrips.html" aria-current="page">Cykelresor &amp; turer</a>
+                </li>
                 <li><a href="inspiration.html">Inspiration</a></li>
                 <li><a href="news.html">Nyheter</a></li>
                 <li><a href="about.html">Om oss</a></li>
@@ -34,8 +35,50 @@
             </ul>
         </nav>
     </header>
-    <!-- Huvudinnehållet på startsidan -->
+    <!-- Huvudinnehållet på cykelresor och turer -->
     <main>
+        <section class="section">
+            <div class="container">
+
+                <!-- Navigering för brödsmulor -->
+                <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
+                    <ol>
+                        <li><a href="index.html">Hem /</a>
+                            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                        </li>
+                        <li aria-current="page">Cykelresor &amp; turer</li>
+                    </ol>
+                </nav>
+                <!--Huvudrubriken för sidan-->
+                <h1>Cykelresor &amp; turer</h1>
+
+                <div role="group" aria-label="Filtrera på disciplin">
+                    <ul class="filter-list" id="trip-filters">
+                        <li><button type="button" class="btn btn-secondary is-active" aria-pressed="true">Alla</button></li>
+                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">Gravel</button></li>
+                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">MTB</button></li>
+                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">Landsväg</button></li>
+                    </ul>
+                </div>
+                <p class="eyebrow" aria-live="polite">6 turer</p>
+
+                <!-- Varje cykelresa som eget kort-->
+                <div>
+                    <article class="card" data-category="Gravel">
+                        <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="640" height="360">
+                        <div class="card-body">
+                            <span class="badge">Gravel</span>
+                            <h2 class="card-title">Gravel i Höga Kusten</h2>
+                            <p class="meta-text">65 km &middot; 480 hm</p>
+                            <div class="card-footer">
+                                <span class="card-price">990 kr</span>
+                                <a href="trip-detail.html" class="btn btn-primary">Se resan <span aria-hidden="true">&rsaquo;</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Sidfoten -->
@@ -61,9 +104,9 @@
                 <section class="footer-section">
                     <h2>Kontakt</h2>
                     <address class="footer-contact">
-                    <p>Telefon: <a href="tel:0771-234567">0771-23 45 67</a></p>
-                    <p>E-post: <a href="mailto:info@cykelnord.se">info@cykelnord.se</a></p>
-                </address>
+                        <p>Telefon: <a href="tel:0771-234567">0771-23 45 67</a></p>
+                        <p>E-post: <a href="mailto:info@cykelnord.se">info@cykelnord.se</a></p>
+                    </address>
                 </section>
             </div>
             <div class="footer-bottom">
