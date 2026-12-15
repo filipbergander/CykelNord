@@ -6,6 +6,7 @@
     /* Textfärger*/
     --color-dark: #1E2026;
     --color-slate: #545863;
+    --color-light: #D7D9DE;
     /* Accentfärg och primärknappen*/
     --color-accent: #F96E46;
     /* Etiketter för mtb, gravel och lvg */
@@ -83,6 +84,8 @@ h6 {
 
 h2 {
     font-size: var(--text-h2);
+    margin: 0.5rem 0 0.5rem 0;
+    line-height: 1.1;
 }
 
 h3 {
@@ -216,19 +219,26 @@ header {
 }
 
 
+/* Generell regel med rundade hörn på bilder */
+
+img {
+    border-radius: var(--radius-md);
+}
+
+
 /* Huvudinnehållet, stilar för att trycka ned footer */
 
 main {
     flex: 1;
 }
 
-.home-content {
-    margin: 0 auto;
-    max-width: var(--container-max);
-}
-
 .about-intro {
     background-color: var(--color-bg);
+}
+
+.about-intro img {
+    width: 100%;
+    height: auto;
 }
 
 .container {
@@ -238,15 +248,24 @@ main {
     padding: 4rem var(--container-pad);
 }
 
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap);
+    align-items: center;
+}
+
 .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gap);
 }
 
-.footer-top {
-    align-items: start;
-    padding-bottom: 2rem;
+.meta-text {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-slate);
 }
 
 .eyebrow {
@@ -254,10 +273,9 @@ main {
     color: var(--color-slate);
     font-size: var(--text-meta);
     font-weight: 700;
-    line-height: 1.25;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-bottom: 0.5rem;
+    margin: 0 0 0.25rem;
 }
 
 .section-dark {
@@ -347,6 +365,10 @@ main {
     align-items: start;
 }
 
+.workshop-text {
+    color: var(--color-light);
+}
+
 .workshop-dates h3 {
     margin-bottom: 1rem;
 }
@@ -389,10 +411,7 @@ main {
 .date-item .meta-text {
     flex-shrink: 0;
     margin: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--color-surface);
+    color: var(--color-light);
     text-align: right;
 }
 
