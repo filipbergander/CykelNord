@@ -54,6 +54,10 @@
     --boxshadow-card: 0 0 7px 2px rgba(30, 32, 38, 0.25);
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: var(--font-body);
@@ -86,6 +90,8 @@ h2 {
     font-size: var(--text-h2);
     margin: 0.5rem 0 0.5rem 0;
     line-height: 1.1;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 h3 {
@@ -182,6 +188,12 @@ header {
     padding: 3rem;
 }
 
+.hero-text p {
+    max-width: 60ch;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
 .hero-text h1 {
     font-size: var(--text-h1);
     margin-bottom: 1rem;
@@ -208,6 +220,7 @@ header {
 }
 
 .btn-secondary {
+    margin-top: 2rem;
     background: var(--color-surface);
     color: var(--color-dark);
     border: var(--color-slate) solid 2px;
@@ -219,54 +232,112 @@ header {
 }
 
 
-/* Generell regel med rundade hörn på bilder */
-
-img {
-    border-radius: var(--radius-md);
-}
-
-
 /* Huvudinnehållet, stilar för att trycka ned footer */
 
 main {
     flex: 1;
 }
 
+
+/* Generella regler för bilder, rundade hörn och responsivitet t.ex */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+}
+
+.rounded-img,
+.card img {
+    width: 100%;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+
+/* Intro-sektionen med bild */
+
 .about-intro {
     background-color: var(--color-bg);
 }
 
 .about-intro img {
+    max-width: 100%;
     width: 100%;
     height: auto;
 }
+
+
+/* Länken till att läsa mer om företaget på startsidan */
+
+.text-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--color-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.text-link:hover {
+    color: var(--color-slate);
+}
+
+
+/* Layout för containers och grid-system */
 
 .container {
     width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: 4rem var(--container-pad);
+    padding: 0 var(--container-pad);
+}
+
+
+/* Gör så att texten i containers radbryts */
+
+.container p {
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .grid-2 {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
     align-items: center;
 }
 
 .grid-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
 }
+
+.grid-2>*,
+.grid-3>* {
+    min-width: 0;
+}
+
+
+/* Text under bilder, lite mindre fontstorlek */
 
 .meta-text {
     font-size: var(--text-meta);
     font-weight: 600;
     line-height: 1.5;
     color: var(--color-slate);
+    max-width: 20ch;
 }
+
+
+/* Text ovanför rubriker, lite mindre fontstorlek */
 
 .eyebrow {
     font-family: var(--font-body);
@@ -276,7 +347,16 @@ main {
     letter-spacing: 0.05em;
     text-transform: uppercase;
     margin: 0 0 0.25rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
+
+.section {
+    padding: 4rem 0;
+}
+
+
+/* Mörka sektionen, mekarskola */
 
 .section-dark {
     background-color: var(--color-dark);
@@ -293,24 +373,6 @@ main {
     color: var(--color-surface);
 }
 
-.rounded-img {
-    width: 100%;
-    border-radius: var(--radius-md);
-}
-
-.text-link {
-    display: inline-block;
-    margin-top: 0.5rem;
-    color: var(--color-dark);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.text-link:hover {
-    color: var(--color-slate);
-}
-
 
 /* Korten med bilder och information */
 
@@ -318,14 +380,19 @@ main {
     margin-top: 1.5rem;
 }
 
+.section img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+}
+
 .card-body .badge,
 .card-body>.btn {
     align-self: flex-start;
+    margin-top: auto;
 }
 
-.card-body h2,
-.card-body h3,
-.card-body p {
+.card-body h2 {
     margin-bottom: 0;
 }
 
@@ -355,8 +422,59 @@ main {
     color: var(--color-dark);
 }
 
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
 
-/* Mekarskola & datumlista */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.375rem;
+    padding: 1.25rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.card-body h3 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.card-body p {
+    margin: 0.125rem 0 0.5rem;
+}
+
+.card-body .meta-text {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--color-slate);
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--color-highlight);
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+}
+
+
+/* Mekarskola & datumlistan */
 
 .workshop-layout {
     display: grid;
@@ -367,6 +485,7 @@ main {
 
 .workshop-text {
     color: var(--color-light);
+    max-width: 60ch;
 }
 
 .workshop-dates h3 {
@@ -385,18 +504,22 @@ main {
 .date-item {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: var(--gap);
+    width: 100%;
     padding: 0.75rem 1rem;
     background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius-md);
 }
 
+
+/* Datumet, justerade så att texten inte kan bli för lång och minimera vertikal skroll */
+
 .date-item h4 {
     flex: 1;
     min-width: 0;
     margin: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     hyphens: auto;
 }
 
@@ -409,9 +532,9 @@ main {
 }
 
 .date-item .meta-text {
-    flex-shrink: 0;
     margin: 0;
     color: var(--color-light);
+    overflow-wrap: break-word;
     text-align: right;
 }
 
@@ -437,7 +560,8 @@ main {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 2rem;
     gap: var(--gap);
 }
 
@@ -497,6 +621,37 @@ main {
     padding-top: 1rem;
 }
 
+@media (max-width: 1200px) {
+    header {
+        padding: 0 20px;
+    }
+    .site-header {
+        padding-inline: 1.25rem;
+    }
+    .site-footer {
+        padding: 3rem 0 0.5rem;
+    }
+    .workshop-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+    .date-list {
+        width: 90%;
+    }
+}
+
+@media (max-width: 900px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Mindre skärmstorlekar */
+
 @media (max-width: 768px) {
     .workshop-layout {
         grid-template-columns: 1fr;
@@ -514,12 +669,12 @@ main {
     }
     .date-item .meta-text {
         grid-column: 2;
+        max-width: none;
         text-align: left;
     }
+    .grid-2,
     .grid-3 {
-        grid-template-columns: 1fr;
-    }
-    .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
     }
 }
