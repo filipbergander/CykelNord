@@ -437,7 +437,7 @@ img {
 }
 
 .section {
-    padding: 4rem 0;
+    padding: 1.75rem 0;
 }
 
 
@@ -624,8 +624,10 @@ img {
 }
 
 .page-header {
-    color: var(--color-dark);
-    padding: 3.5rem 0;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    padding: 2.5rem 0 1rem;
 }
 
 .page-header h1 {
@@ -638,11 +640,15 @@ img {
     margin: 0;
 }
 
+.page-header+.section {
+    padding-top: 0.75rem;
+}
+
 
 /* Brödsmulor på undersidor */
 
 .breadcrumbs {
-    margin-bottom: 1rem;
+    margin-bottom: 3rem;
     font-size: 0.9rem;
     color: var(--color-slate);
 }
@@ -695,13 +701,22 @@ img {
 }
 
 
-/* Filterknappar på Cykelresor */
+/* Filterknapparna under cykelresor-sidan */
 
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.filter-bar .btn.is-active,
+.filter-bar .btn[aria-pressed="true"] {
+    background-color: var(--color-dark);
+    color: var(--color-surface);
+    border-color: var(--color-dark);
 }
 
 .filter-btn {
@@ -718,25 +733,6 @@ img {
 }
 
 .filter-btn[aria-pressed="true"] {
-    background-color: var(--color-dark);
-    color: var(--color-surface);
-    border-color: var(--color-dark);
-}
-
-
-/* Filterknapparna under cykelresor-sidan */
-
-.filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 1.5rem 0 1rem;
-    padding: 0;
-}
-
-.filter-bar .btn.is-active,
-.filter-bar .btn[aria-pressed="true"] {
     background-color: var(--color-dark);
     color: var(--color-surface);
     border-color: var(--color-dark);

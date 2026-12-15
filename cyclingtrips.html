@@ -74,7 +74,8 @@
                 <!-- Navigering för brödsmulor -->
                 <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
                     <ol>
-                        <li><a href="index.html">Hem</a>
+                        <li>
+                            <a href="index.html">Hem</a>
                             <span class="breadcrumb-separator" aria-hidden="true">/</span>
                         </li>
                         <li aria-current="page">Cykelresor &amp; turer</li>
@@ -85,58 +86,57 @@
                 <h1>Cykelresor &amp; turer</h1>
                 <p>Välj mellan tekniska stigar på MTB, långa skogsvägar på gravel eller fartfyllda mil på landsväg.</p>
             </div>
-
-            <section class="section">
-                <div class="container">
-                    <div role="group" class="filter-bar" aria-label="Filtrera på cykelresor efter kategori">
-                        <button type="button" class="filter-btn is-active" aria-pressed="true">Alla resor</button>
-                        <button type="button" class="filter-btn" aria-pressed="false">Gravel</button>
-                        <button type="button" class="filter-btn" aria-pressed="false">MTB</button>
-                        <button type="button" class="filter-btn" aria-pressed="false">Landsväg</button>
-                    </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div role="group" class="filter-bar" aria-label="Filtrera på cykelresor efter kategori">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Alla</button>
+                    <button type="button" class="filter-btn" data-filter="gravel" aria-pressed="false">Gravel</button>
+                    <button type="button" class="filter-btn" data-filter="mtb" aria-pressed="false">MTB</button>
+                    <button type="button" class="filter-btn" data-filter="landsvag" aria-pressed="false">Landsväg</button>
                 </div>
-            </section>
 
-            <!-- Varje cykelresa som eget kort-->
-            <div class="grid-3 section-cards" id="trips-grid">
-                <article class="card" data-category="gravel">
-                    <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="800" height="600" loading="lazy">
-                    <div class="card-body">
-                        <span class="badge">Gravel</span>
-                        <h3>Graveläventyr</h3>
-                        <p class="meta-text">65 km &middot; 480 hm</p>
-                        <div class="card-footer">
-                            <span class="card-price">995 kr</span>
-                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                <!-- Varje cykelresa som eget kort-->
+                <div class="grid-3 section-cards" id="trips-grid">
+                    <article class="card" data-category="gravel">
+                        <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="800" height="600" loading="lazy">
+                        <div class="card-body">
+                            <span class="badge">Gravel</span>
+                            <h3>Graveläventyr</h3>
+                            <p class="meta-text">65 km &middot; 480 hm</p>
+                            <div class="card-footer">
+                                <span class="card-price">995 kr</span>
+                                <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                            </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="card" data-category="mtb">
-                    <img src="images/trips/mtb-trip.jpg" alt="MTB-cyklist på stig" width="800" height="600" loading="lazy">
-                    <div class="card-body">
-                        <span class="badge">MTB</span>
-                        <h3>Stigarna i Åre</h3>
-                        <p class="meta-text">38 km &middot; 900 hm</p>
-                        <div class="card-footer">
-                            <span class="card-price">1 295 kr</span>
-                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                    <article class="card" data-category="mtb">
+                        <img src="images/trips/mtb-trip.jpg" alt="MTB-cyklist på stig" width="800" height="600" loading="lazy">
+                        <div class="card-body">
+                            <span class="badge">MTB</span>
+                            <h3>Stigarna i Åre</h3>
+                            <p class="meta-text">38 km &middot; 900 hm</p>
+                            <div class="card-footer">
+                                <span class="card-price">1 295 kr</span>
+                                <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                            </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="card" data-category="landsvag">
-                    <img src="images/trips/road-trip.jpg" alt="Landsvägscyklister på väg" width="800" height="600" loading="lazy">
-                    <div class="card-body">
-                        <span class="badge">Landsväg</span>
-                        <h3>Alnö runt</h3>
-                        <p class="meta-text">60 km &middot; 400 hm</p>
-                        <div class="card-footer">
-                            <span class="card-price">890 kr</span>
-                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                    <article class="card" data-category="landsvag">
+                        <img src="images/trips/road-trip.jpg" alt="Landsvägscyklister på väg" width="800" height="600" loading="lazy">
+                        <div class="card-body">
+                            <span class="badge">Landsväg</span>
+                            <h3>Alnö runt</h3>
+                            <p class="meta-text">60 km &middot; 400 hm</p>
+                            <div class="card-footer">
+                                <span class="card-price">890 kr</span>
+                                <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                            </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
