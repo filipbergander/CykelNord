@@ -55,7 +55,8 @@
                 <!-- Navigeringslänkar -->
                 <ul>
                     <li><a href="index.html">Hem</a></li>
-                    <li class="current_page_item"><a href="cyclingtrips.html" aria-current="page">Cykelresor &amp; turer</a></li>
+                    <li class="current_page_item"><a href="cyclingtrips.html" aria-current="page">Cykelresor &amp;
+                            turer</a></li>
                     <li><a href="workshops.html">Mekarskola</a></li>
                     <li><a href="news.html">Nyheter</a></li>
                     <li><a href="about.html">Om oss</a></li>
@@ -68,46 +69,74 @@
     </header>
     <!-- Huvudinnehållet på cykelresor och turer -->
     <main>
-        <section class="section">
+        <section class="page-header">
             <div class="container">
-
                 <!-- Navigering för brödsmulor -->
                 <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
                     <ol>
-                        <li><a href="index.html">Hem /</a>
+                        <li><a href="index.html">Hem</a>
                             <span class="breadcrumb-separator" aria-hidden="true">/</span>
                         </li>
                         <li aria-current="page">Cykelresor &amp; turer</li>
                     </ol>
                 </nav>
                 <!--Huvudrubriken för sidan-->
+                <p class="eyebrow">Våra guidade turer</p>
                 <h1>Cykelresor &amp; turer</h1>
+                <p>Välj mellan tekniska stigar på MTB, långa skogsvägar på gravel eller fartfyllda mil på landsväg.</p>
+            </div>
 
-                <div role="group" aria-label="Filtrera på disciplin">
-                    <ul class="filter-list" id="trip-filters">
-                        <li><button type="button" class="btn btn-secondary is-active" aria-pressed="true">Alla</button></li>
-                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">Gravel</button></li>
-                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">MTB</button></li>
-                        <li><button type="button" class="btn btn-secondary" aria-pressed="false">Landsväg</button></li>
-                    </ul>
+            <section class="section">
+                <div class="container">
+                    <div role="group" class="filter-bar" aria-label="Filtrera på cykelresor efter kategori">
+                        <button type="button" class="filter-btn is-active" aria-pressed="true">Alla resor</button>
+                        <button type="button" class="filter-btn" aria-pressed="false">Gravel</button>
+                        <button type="button" class="filter-btn" aria-pressed="false">MTB</button>
+                        <button type="button" class="filter-btn" aria-pressed="false">Landsväg</button>
+                    </div>
                 </div>
-                <p class="eyebrow" aria-live="polite">6 turer</p>
+            </section>
 
-                <!-- Varje cykelresa som eget kort-->
-                <div>
-                    <article class="card" data-category="Gravel">
-                        <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="640" height="360">
-                        <div class="card-body">
-                            <span class="badge">Gravel</span>
-                            <h2 class="card-title">Gravel i Höga Kusten</h2>
-                            <p class="meta-text">65 km &middot; 480 hm</p>
-                            <div class="card-footer">
-                                <span class="card-price">990 kr</span>
-                                <a href="trip-detail.html" class="btn btn-primary">Se resan <span aria-hidden="true">&rsaquo;</span></a>
-                            </div>
+            <!-- Varje cykelresa som eget kort-->
+            <div class="grid-3 section-cards" id="trips-grid">
+                <article class="card" data-category="gravel">
+                    <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="800" height="600" loading="lazy">
+                    <div class="card-body">
+                        <span class="badge">Gravel</span>
+                        <h3>Graveläventyr</h3>
+                        <p class="meta-text">65 km &middot; 480 hm</p>
+                        <div class="card-footer">
+                            <span class="card-price">995 kr</span>
+                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
                         </div>
-                    </article>
-                </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="mtb">
+                    <img src="images/trips/mtb-trip.jpg" alt="MTB-cyklist på stig" width="800" height="600" loading="lazy">
+                    <div class="card-body">
+                        <span class="badge">MTB</span>
+                        <h3>Stigarna i Åre</h3>
+                        <p class="meta-text">38 km &middot; 900 hm</p>
+                        <div class="card-footer">
+                            <span class="card-price">1 295 kr</span>
+                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="landsvag">
+                    <img src="images/trips/road-trip.jpg" alt="Landsvägscyklister på väg" width="800" height="600" loading="lazy">
+                    <div class="card-body">
+                        <span class="badge">Landsväg</span>
+                        <h3>Alnö runt</h3>
+                        <p class="meta-text">60 km &middot; 400 hm</p>
+                        <div class="card-footer">
+                            <span class="card-price">890 kr</span>
+                            <a href="trip-detail.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
     </main>

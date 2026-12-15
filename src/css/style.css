@@ -623,6 +623,125 @@ img {
     text-align: right;
 }
 
+.page-header {
+    color: var(--color-dark);
+    padding: 3.5rem 0;
+}
+
+.page-header h1 {
+    color: var(--color-dark);
+    margin: 0.25rem 0 0.75rem;
+}
+
+.page-header p {
+    max-width: 60ch;
+    margin: 0;
+}
+
+
+/* Brödsmulor på undersidor */
+
+.breadcrumbs {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-slate);
+}
+
+
+/* Brödsmulor som ol */
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+
+/* Länkarna */
+
+.breadcrumbs a {
+    color: var(--color-slate);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.breadcrumbs a:hover {
+    color: var(--color-dark);
+}
+
+
+/* Tydligare färg på den aktuella sidan */
+
+.breadcrumbs [aria-current="page"] {
+    color: var(--color-dark);
+    font-weight: 600;
+}
+
+
+/* Snedstrecket */
+
+.breadcrumb-separator {
+    color: var(--color-slate);
+}
+
+
+/* Filterknappar på Cykelresor */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    min-height: 44px;
+    background-color: var(--color-surface);
+    color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-btn[aria-pressed="true"] {
+    background-color: var(--color-dark);
+    color: var(--color-surface);
+    border-color: var(--color-dark);
+}
+
+
+/* Filterknapparna under cykelresor-sidan */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.5rem 0 1rem;
+    padding: 0;
+}
+
+.filter-bar .btn.is-active,
+.filter-bar .btn[aria-pressed="true"] {
+    background-color: var(--color-dark);
+    color: var(--color-surface);
+    border-color: var(--color-dark);
+}
+
 
 /* Sidfoten */
 
@@ -651,7 +770,7 @@ img {
 }
 
 
-/* Länkar */
+/* Länkar i footern */
 
 .site-footer a {
     color: var(--color-surface);
