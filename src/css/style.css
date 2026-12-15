@@ -228,6 +228,7 @@ header {
     height: 100%;
     object-fit: cover;
     object-position: center 70%;
+    border-radius: 0;
 }
 
 .hero::before {
@@ -239,12 +240,14 @@ header {
 }
 
 
-/* Hero-texten som ligger ovanpå bilden */
+/* Hero-texten som ligger ovanpå bilden, i linje med övriga texter på startsidan */
 
 .hero-text {
     position: relative;
-    z-index: 1;
-    max-width: 60ch;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
     color: var(--color-surface);
     padding: 3rem;
 }
@@ -253,12 +256,13 @@ header {
 /* Radbryter texten, samt maxbredd */
 
 .hero-text p {
-    max-width: 60ch;
+    max-width: 50ch;
     overflow-wrap: break-word;
     hyphens: auto;
 }
 
 .hero-text h1 {
+    max-width: 30ch;
     font-size: var(--text-h1);
     margin-bottom: 1rem;
 }
@@ -289,7 +293,7 @@ header {
     background-color: var(--color-highlight);
 }
 
-.nav-cta .btn-secondary {
+.btn-secondary {
     margin-top: 2rem;
     background: var(--color-surface);
     color: var(--color-dark);
