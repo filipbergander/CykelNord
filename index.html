@@ -39,9 +39,10 @@
                 </svg>
                 <span>Meny</span>
             </button>
-
+            <!-- Huvudmenyn med navigeringslänkar-->
             <nav class="main-nav" id="navbar" aria-label="Huvudmeny">
 
+                <!--Knapp för att stänga huvudmeny på mobiler-->
                 <button type="button" id="close-sidebarbutton" class="nav-close" aria-label="Stäng huvudmeny">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" aria-hidden="true">
@@ -50,26 +51,28 @@
                     </svg>
                     <span>Stäng</span>
                 </button>
+
+                <!-- Navigeringslänkar -->
                 <ul>
                     <li class="current_page_item"><a href="index.html" aria-current="page">Hem</a></li>
                     <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
-                    <li><a href="inspiration.html">Inspiration</a></li>
+                    <li><a href="workshops.html">Mekarskola</a></li>
                     <li><a href="news.html">Nyheter</a></li>
                     <li><a href="about.html">Om oss</a></li>
                     <li class="nav-cta"><a href="contact.html">Kontakt</a></li>
                 </ul>
             </nav>
         </div>
+        <!--Overlay för mobilläge-->
         <div id="overlay" aria-hidden="true"></div>
     </header>
     <!-- Huvudinnehållet på startsidan -->
     <main>
-        <!-- Hero-bild med picture-element -->
+        <!-- Hero-bild med picture-element och olika format -->
         <section class="hero">
             <picture class="hero-picture">
                 <source media="(max-width: 767px)" srcset="images/hero/hero-mobile.webp" type="image/webp">
                 <source media="(max-width: 767px)" srcset="images/hero/hero-mobile.jpg" type="image/jpeg">
-
                 <source srcset="images/hero/hero-desktop.webp" type="image/webp">
                 <img src="images/hero/hero-desktop.jpg" alt="Cyklister på en skogsväg i Sverige" width="1920" height="951" fetchpriority="high" loading="eager">
             </picture>
@@ -185,6 +188,7 @@
                 <p class="eyebrow">Från CykelNord</p>
                 <h2>Nyheter</h2>
                 <div class="grid-3 section-cards">
+                    <!--Nyhetskort-->
                     <article class="card">
                         <img src="images/news/daypack.jpg" alt="Packad ramväska inför en dagstur" width="400" height="300" loading="lazy">
                         <div class="card-body">
@@ -192,20 +196,20 @@
                             <h3>Packa smart för en dagstur</h3>
                             <p>Våra bästa tips på verktyg, energi och extra plagg när du ger dig ut på längre turer.
                             </p>
-                            <a href="news.html" class="btn btn-secondary">Läs mer</a>
+                            <a href="news.html" class="btn btn-secondary">Läs mer &rsaquo;</a>
                         </div>
                     </article>
-
+                    <!--Nyhetskort-->
                     <article class="card">
                         <img src="images/news/puncture.jpg" alt="Cyklist som byter slang vid vägkanten" width="400" height="300" loading="lazy">
                         <div class="card-body">
                             <time datetime="2026-05-03" class="meta-text">3 maj 2026</time>
                             <h3>Så lagar du en punktering</h3>
                             <p>En snabb steg-för-steg-guide som gör att du kommer vidare på bara några minuter.</p>
-                            <a href="news.html" class="btn btn-secondary">Läs mer (IKON)</a>
+                            <a href="news.html" class="btn btn-secondary">Läs mer &rsaquo;</a>
                         </div>
                     </article>
-
+                    <!--Nyhetskort-->
                     <article class="card">
                         <img src="images/news/gravel-roads.jpg" alt="Slingrande grusväg genom svensk skog" width="400" height="300" loading="lazy">
                         <div class="card-body">
@@ -213,7 +217,7 @@
                             <h3>Tre fina grusvägar att upptäcka</h3>
                             <p>Vi tipsar om tre natursköna sträckor med lite trafik och fin utsikt runt om i landet.
                             </p>
-                            <a href="news.html" class="btn btn-secondary">Läs mer</a>
+                            <a href="news.html" class="btn btn-secondary">Läs mer &rsaquo;</a>
                         </div>
                     </article>
                 </div>
@@ -226,12 +230,12 @@
         <div class="container">
             <div class="footer-grid footer-top">
                 <section class="footer-section">
-                    <h2>CykelNord<span class="footer-span">.</span></h2>
+                    <h3>CykelNord<span class="footer-span">.</span></h3>
                     <p>Guidade cykelresor, turer och inspiration i Sverige och Europa.</p>
                 </section>
                 <!-- Navigering -->
                 <section class="footer-section">
-                    <h2>Utforska</h2>
+                    <h3>Utforska</h3>
                     <nav class="footer-nav" aria-label="Sidfotsmeny">
                         <ul>
                             <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
@@ -242,7 +246,7 @@
                 </section>
                 <!-- Kontaktuppgifter -->
                 <section class="footer-section">
-                    <h2>Kontakt</h2>
+                    <h3>Kontakt</h3>
                     <address class="footer-contact">
                         <p>Telefon: <a href="tel:0771-234567">0771-23 45 67</a></p>
                         <p>E-post: <a href="mailto:info@cykelnord.se">info@cykelnord.se</a></p>
