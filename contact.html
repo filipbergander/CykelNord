@@ -87,18 +87,69 @@
                 </p>
             </div>
         </section>
-
+        <!--Kontaktuppgifter + kontaktformulär-->
         <section class="section">
             <div class="container grid-2 contact-layout">
+                <!-- Kontaktuppgifterna till vänster -->
                 <div class="contact-info">
                     <h2>Kontaktuppgifter</h2>
                     <p>Vi svarar vanligtvis inom en vardag på mejl och telefon.</p>
                     <address class="contact-details">
-                        <p><strong>Telefon:</strong> <a href="tel:0771234567" class="text-link">0771-23 45 67</a></p>
-                        <p><strong>E-post:</strong> <a href="mailto:info@cykelnord.se"
-                                class="text-link">info@cykelnord.se</a></p>
-                        <p><strong>Verkstad &amp; utgångspunkt:</strong> Verkstadsgatan 12, 852 50 Sundsvall</p>
+                        <!--Telefon-->
+                        <div class="contact-item">
+                            <span class="eyebrow">Telefon</span>
+                            <a href="tel:0771234567" class="text-link">0771-23 45 67</a>
+                        </div>
+                        <!--E-posten-->
+                        <div class="contact-item">
+                            <span class="eyebrow">E-post</span>
+                            <a href="mailto:info@cykelnord.se" class="text-link">info@cykelnord.se</a>
+                        </div>
+                        <!--Adress-->
+                        <div class="contact-item">
+                            <span class="eyebrow">Verkstad &amp; startpunkt</span>
+                            <p>Verkstadsgatan 12, 852 50 Sundsvall</p>
+                        </div>
                     </address>
+                </div>
+
+                <!--Kontaktformuläret till höger -->
+                <div class="card contact-card">
+                    <div class="card-body">
+                        <h2>Skicka ett meddelande</h2>
+                        <form action="#" method="post" class="contact-form">
+                            <div class="form-row">
+                                <!--Input för namnet-->
+                                <div class="form-group">
+                                    <label for="contact-name">Namn</label>
+                                    <input type="text" id="contact-name" name="contact-name" autocomplete="name" placeholder="För- och efternamn" minlength="2" maxlength="50" required>
+                                </div>
+                                <!--Input för mejlen-->
+                                <div class="form-group">
+                                    <label for="contact-email">E-post</label>
+                                    <input type="email" id="contact-email" name="contact-email" autocomplete="email" placeholder="namn@exempel.se" minlength="5" maxlength="100" required>
+                                </div>
+                            </div>
+                            <!--Input för ämne-->
+                            <div class="form-group">
+                                <label for="contact-subject">Ämne</label>
+                                <select id="contact-subject" name="contact-subject">
+                                    <option value="resor">Fråga om cykelresor &amp; turer</option>
+                                    <option value="mekarskola">Anmälan till mekarskola</option>
+                                    <option value="ovrigt">Övriga frågor</option>
+                                </select>
+                            </div>
+                            <!--Textarea för meddelande-->
+                            <div class="form-group">
+                                <label for="contact-message">Meddelande</label>
+                                <textarea id="contact-message" name="contact-message" rows="5" placeholder="Berätta kort vad du funderar på eller är intresserad av..." maxlength="700" required></textarea>
+                            </div>
+                            <!--Skicka knappen-->
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Skicka meddelande &rsaquo;</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>

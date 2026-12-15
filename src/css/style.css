@@ -284,8 +284,10 @@ header {
     color: var(--color-dark);
     text-decoration: none;
     border-radius: var(--radius-md);
+    font-size: var(--text-ui);
     font-weight: bold;
     transition: all 0.15s ease-in-out;
+    cursor: pointer;
 }
 
 .btn-primary {
@@ -646,7 +648,7 @@ img {
 }
 
 .page-header+.section {
-    padding-top: 0.75rem;
+    padding-top: 2.5rem;
 }
 
 
@@ -741,6 +743,136 @@ img {
     background-color: var(--color-dark);
     color: var(--color-surface);
     border-color: var(--color-dark);
+}
+
+
+/* Kontaktsidans layout */
+
+.contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+
+/* Kontaktuppgifter */
+
+.contact-details {
+    font-style: normal;
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-item .eyebrow {
+    margin: 0;
+}
+
+.contact-item a,
+.contact-item p {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+
+/* Kontaktformuläret */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-card {
+    border-top: 4px solid var(--color-accent);
+}
+
+.contact-card .card-body {
+    padding: 2rem;
+}
+
+.contact-card h2 {
+    margin-bottom: 1.25rem;
+}
+
+
+/* Sätter namn och eposten bredvid varandra på desktop */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-dark);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-slate);
+    opacity: 0.85;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: var(--color-slate);
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    background-color: var(--color-surface);
+    border-color: var(--color-dark);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+
+/* Skicka knappen i kontaktformuläret */
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.25rem;
 }
 
 
@@ -1050,6 +1182,16 @@ img {
     }
     .hero-text {
         padding: 2rem 1.25rem 2.25rem;
+    }
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-card .card-body {
+        padding: 1.5rem;
     }
 }
 
