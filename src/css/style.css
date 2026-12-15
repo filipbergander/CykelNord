@@ -9,6 +9,7 @@
     --color-light: #D7D9DE;
     /* Accentfärg och primärknappen*/
     --color-accent: #F96E46;
+    --color-accent-hover: #A62A08;
     /* Etiketter för mtb, gravel och lvg */
     --color-highlight: #F9C846;
     /* Typsnitten */
@@ -117,10 +118,46 @@ header {
     display: flex;
     height: 80px;
     background-color: var(--color-surface);
-    padding: 0 120px;
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+}
+
+.site-header {
+    position: relative;
+    z-index: 50;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 0.875rem clamp(1rem, 8vw, 7.5rem);
+}
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#logo {
+    display: block;
+    height: clamp(2rem, 2rem + 1.5vw, 4rem);
+    width: auto;
+    border-radius: 0;
+}
+
+
+/* Visar inte ikonena för hamburgermenyn på desktop */
+
+#open-sidebarbutton,
+#close-sidebarbutton {
+    display: none;
 }
 
 
@@ -128,23 +165,44 @@ header {
 
 .main-nav ul {
     display: flex;
+    align-items: center;
     list-style: none;
     text-decoration: none;
-    gap: 29px;
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
 }
 
 .main-nav a {
+    display: inline-block;
     text-decoration: none;
+    font-weight: 600;
     color: var(--color-dark);
+    transition: all 0.15s ease-in-out;
+}
+
+.main-nav a:hover {
+    color: var(--color-accent-hover);
 }
 
 
 /* Markering av den aktiva sidan */
 
-.current_page_item>a {
-    text-decoration: underline;
+.current_page_item>a,
+.main-nav a [aria-current="page"] {
+    text-decoration: underline 2px;
+}
+
+
+/* Kontaktaknappen tydligare */
+
+.main-nav .nav-cta a {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    box-shadow: none;
 }
 
 
@@ -215,7 +273,8 @@ header {
     color: var(--color-dark);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.main-nav .nav-cta a:hover {
     background-color: var(--color-highlight);
 }
 
@@ -621,10 +680,33 @@ img {
     padding-top: 1rem;
 }
 
-@media (max-width: 1200px) {
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(30, 32, 38, 0.72);
+    z-index: 150;
+}
+
+#overlay.show {
+    display: block;
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 1400px) {
     header {
-        padding: 0 20px;
+        padding: 0 10px;
     }
+    .header-inner {
+        padding-inline: 0.5rem;
+    }
+}
+
+@media (max-width: 1200px) {
     .site-header {
         padding-inline: 1.25rem;
     }
@@ -637,6 +719,116 @@ img {
     }
     .date-list {
         width: 90%;
+    }
+    .main-nav {
+        display: none;
+    }
+    .main-nav a {
+        display: block;
+        padding: 0.75rem 0.5rem;
+    }
+    .main-nav a[aria-current="page"] {
+        box-shadow: none;
+        border-left: 4px solid var(--color-accent);
+        padding-left: 0.75rem;
+    }
+    /* Visar ikoner i sidomenyn */
+    #open-sidebarbutton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        margin-left: auto;
+        padding: 0.5rem 0.75rem;
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        color: var(--color-dark);
+        font-family: var(--font-body);
+        font-size: var(--text-ui);
+        font-weight: 600;
+        cursor: pointer;
+    }
+    #close-sidebarbutton {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        align-self: flex-end;
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 1rem;
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        color: var(--color-dark);
+        font-family: var(--font-body);
+        font-size: var(--text-ui);
+        font-weight: 600;
+        cursor: pointer;
+    }
+    #open-sidebarbutton:hover,
+    #close-sidebarbutton:hover {
+        background-color: var(--color-bg);
+    }
+    /* Sidomenyn */
+    #navbar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100dvh;
+        width: min(300px, 85vw);
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem;
+        background-color: var(--color-surface);
+        border-left: 1px solid var(--color-border);
+        box-shadow: var(--shadow-card);
+        z-index: 200;
+        transition: right 0.3s ease;
+    }
+    /* Lägger på klassen show genom JavaScript för att visa sidomenyn */
+    #navbar.show {
+        right: 0;
+        top: 0;
+        transition: right 0.4s ease-out;
+    }
+    #navbar ul {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+    }
+    #navbar li {
+        width: 100%;
+        display: flex;
+    }
+    #navbar a {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 0.5rem;
+        color: var(--color-dark);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .navbar a[aria-current="page"] {
+        box-shadow: none;
+        border-left: 4px solid var(--color-accent);
+        padding-left: 0.75rem;
+        font-weight: 700;
+    }
+    #navbar .nav-cta {
+        margin-top: 1rem;
+    }
+    #navbar .nav-cta a {
+        text-align: center;
+        background-color: var(--color-accent);
+        color: var(--color-dark);
+        border-radius: var(--radius-sm);
+        font-weight: 600;
     }
 }
 
@@ -676,5 +868,39 @@ img {
     .grid-3 {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 0 5px;
+    }
+    .site-header {
+        padding-inline: 0.1rem;
+    }
+    .site-header .container {
+        padding: 0 0.5rem;
+    }
+    .main-nav ul {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .site-header {
+        padding-inline: 0rem;
+    }
+    .site-header .container {
+        padding: 0 0.1rem;
+    }
+    .site-logo {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+@media (max-width: 300px) {
+    #logo {
+        height: clamp(2rem, 0.5rem + 1vw, 2rem);
     }
 }
