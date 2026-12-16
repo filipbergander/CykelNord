@@ -15,7 +15,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
     <link rel="shortcut icon" href="images/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-title" content="TravelM">
+    <meta name="apple-mobile-web-app-title" content="CykelNord">
     <link rel="manifest" href="images/favicon/site.webmanifest">
 </head>
 
@@ -23,13 +23,10 @@
     <!-- Header och huvudmenyn -->
     <header class="site-header">
         <div class="header-inner">
-
             <!--Logotyp som länk till startsidan-->
-            <a href="index.html" aria-current="page" class="site-logo" aria-label="CykelNord - Till startsidan"><img src="images/logo/logotyp.png" alt="CykelNord logotyp" id="logo" width="260" height="71"></a>
-
+            <a href="index.html" class="site-logo" aria-label="CykelNord - Till startsidan"><img src="images/logo/logotyp.png" alt="CykelNord logotyp" id="logo" width="260" height="71"></a>
             <!--Knapp (hambugermeny) för att öppna navigeringsmenyn-->
             <button type="button" id="open-sidebarbutton" class="nav-toggle" aria-controls="navbar" aria-expanded="false" aria-label="Öppna huvudmeny">
-
                 <!--Hamburgermenyn ikonen-->
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" aria-hidden="true">
@@ -41,7 +38,6 @@
             </button>
             <!-- Huvudmenyn med navigeringslänkar-->
             <nav class="main-nav" id="navbar" aria-label="Huvudmeny">
-
                 <!--Knapp för att stänga huvudmeny på mobiler-->
                 <button type="button" id="close-sidebarbutton" class="nav-close" aria-label="Stäng huvudmeny">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -51,7 +47,6 @@
                     </svg>
                     <span>Stäng</span>
                 </button>
-
                 <!-- Navigeringslänkar -->
                 <ul>
                     <li class="current_page_item"><a href="index.html" aria-current="page">Hem</a></li>
@@ -76,6 +71,7 @@
                 <source srcset="images/hero/hero-desktop.webp" type="image/webp">
                 <img src="images/hero/hero-desktop.jpg" alt="Cyklister på en skogsväg i Sverige" width="1920" height="951" fetchpriority="high" loading="eager">
             </picture>
+            <!--Text ovanpå hero-bilden-->
             <div class="hero-text">
                 <h1>Cykelresor och cykelturer i Sverige och Europa</h1>
                 <p>Upptäck guidade turer på landsväg, gravel och MTB eller lär dig serva din egen cykel i vår mekarskola.
@@ -95,62 +91,57 @@
                 <img src="images/intro/intro-image.jpg" alt="Två cyklister på en landsväg med kossor i bakgrunden" width="800" height="600" class="rounded-img">
             </div>
         </section>
-
         <!--Utvalda resor -->
         <section class="section section-surface">
             <div class="container">
                 <p class="eyebrow">Våra guidade turer</p>
                 <h2>Utvalda cykelresor</h2>
                 <p>Tre sätt att upptäcka nya vägar: gravel, MTB och landsväg.</p>
-
                 <div class="grid-3 section-cards">
                     <!--Cykelresa som kort -->
                     <article class="card">
-                        <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="400" height="300" loading="lazy">
+                        <img src="images/trips/gravel-trip.jpg" alt="Gravelcyklist på skogsväg" width="800" height="600" loading="lazy">
                         <div class="card-body">
                             <span class="badge">Gravel</span>
                             <h3>Graveläventyr</h3>
                             <p class="meta-text">65 km &middot; 480 hm</p>
                             <div class="card-footer">
                                 <span class="card-price">995 kr</span>
-                                <a href="cyclingtrips.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                                <a href="cyclingtrips.html" class="btn btn-primary" aria-label="Se resan för graveläventyr">Se resan &rsaquo;</a>
                             </div>
                         </div>
                     </article>
-
                     <!--Cykelresa som kort -->
                     <article class="card">
-                        <img src="images/trips/mtb-trip.jpg" alt="MTB-cyklist på stig" width="400" height="300" loading="lazy">
+                        <img src="images/trips/mtb-trip.jpg" alt="MTB-cyklist på stig" width="800" height="600" loading="lazy">
                         <div class="card-body">
                             <span class="badge">MTB</span>
                             <h3>Stigarna i Åre</h3>
                             <p class="meta-text">38 km &middot; 900 hm</p>
                             <div class="card-footer">
-                                <span class="card-price">1295 kr</span>
-                                <a href="cyclingtrips.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                                <span class="card-price">1 295 kr</span>
+                                <a href="cyclingtrips.html" class="btn btn-primary" aria-label="Se resan för MTB">Se resan &rsaquo;</a>
                             </div>
                         </div>
                     </article>
-
                     <!--Cykelresa som kort -->
                     <article class="card">
-                        <img src="images/trips/road-trip.jpg" alt="Landsvägscyklister på väg" width="400" height="300" loading="lazy">
+                        <img src="images/trips/road-trip.jpg" alt="Landsvägscyklister på väg" width="800" height="600" loading="lazy">
                         <div class="card-body">
                             <span class="badge">Landsväg</span>
                             <h3>Alnö runt</h3>
                             <p class="meta-text">60 km &middot; 400 hm</p>
                             <div class="card-footer">
                                 <span class="card-price">890 kr</span>
-                                <a href="cyclingtrips.html" class="btn btn-primary">Se resan &rsaquo;</a>
+                                <a href="cyclingtrips.html" class="btn btn-primary" aria-label="Se resan för landsväg">Se resan &rsaquo;</a>
                             </div>
                         </div>
                     </article>
                 </div>
-                <a href="cyclingtrips.html" class="btn btn-secondary">Alla cykelresor & turer &rsaquo;</a>
+                <a href="cyclingtrips.html" class="btn btn-secondary">Alla cykelresor &amp; turer &rsaquo;</a>
             </div>
         </section>
-
-        <!--Mekarskolan och kommande datum för workshops-->
+        <!--Mekarskolan och kommande datum för workshops som mekarkurser-->
         <section class="section section-dark">
             <div class="container workshop-layout">
                 <div>
@@ -159,6 +150,7 @@
                     <p class="workshop-text">Lär dig byta slang, justera växlar och ta hand om din cykel. Vi går igenom ett moment i taget, och du får öva på din egen cykel.</p>
                     <a href="workshops.html" class="btn btn-primary">Utforska mekarskolan &rsaquo;</a>
                 </div>
+                <!--Mekarkurser med datum-->
                 <div class="workshop-dates">
                     <h3>Kommande datum 2026</h3>
                     <ul class="date-list">
@@ -181,7 +173,6 @@
                 </div>
             </div>
         </section>
-
         <!--Nyheter-->
         <section class="section">
             <div class="container">
@@ -230,12 +221,12 @@
         <div class="container">
             <div class="footer-grid footer-top">
                 <section class="footer-section">
-                    <h3>CykelNord<span class="footer-span">.</span></h3>
+                    <h2>CykelNord<span class="footer-span">.</span></h2>
                     <p>Guidade cykelresor, turer och inspiration i Sverige och Europa.</p>
                 </section>
                 <!-- Navigering -->
                 <section class="footer-section">
-                    <h3>Utforska</h3>
+                    <h2>Utforska</h2>
                     <nav class="footer-nav" aria-label="Sidfotsmeny">
                         <ul>
                             <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
@@ -246,9 +237,9 @@
                 </section>
                 <!-- Kontaktuppgifter -->
                 <section class="footer-section">
-                    <h3>Kontakt</h3>
+                    <h2>Kontakt</h2>
                     <address class="footer-contact">
-                        <p>Telefon: <a href="tel:0771-234567">0771-23 45 67</a></p>
+                           <p>Telefon: <a href="tel:0771234567">0771-23 45 67</a></p>
                         <p>E-post: <a href="mailto:info@cykelnord.se">info@cykelnord.se</a></p>
                     </address>
                 </section>

@@ -747,6 +747,26 @@ img {
 }
 
 
+/* Knapparna till vänster och antal turer som visas till höger genom space-between */
+
+.filter-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-header .filter-bar {
+    margin-bottom: 0;
+}
+
+#filter-status {
+    margin: 0;
+}
+
+
 /* Kontaktsidans layout */
 
 .contact-layout {
