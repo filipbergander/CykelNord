@@ -839,16 +839,26 @@ img {
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+
+/* Meddelande med textarea, går inte gör hur stor som helst textarean */
+
 .form-group textarea {
     resize: vertical;
     min-height: 130px;
+    max-height: 300px;
 }
+
+
+/* Placeholder-texten */
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
     color: var(--color-slate);
     opacity: 0.85;
 }
+
+
+/* Hover-effekt på inputs */
 
 .form-group input:hover,
 .form-group select:hover,
@@ -912,6 +922,36 @@ img {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
+}
+
+
+/* Marginalen uppåt efter klick på skroll till FAQ */
+
+#faq {
+    scroll-margin-top: 1.5rem;
+}
+
+
+/* Rubrik och text till vänster och knapp för att skrolla ned till FAQ åt vänster */
+
+.page-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.page-jump-link {
+    flex-shrink: 0;
+}
+
+
+/* Minskar rörelsen när användare har reduce motion aktiverat i sin webbläsare */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 
@@ -1233,6 +1273,11 @@ img {
     }
     .contact-card .card-body {
         padding: 1.5rem;
+    }
+    .page-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.1rem;
     }
 }
 
