@@ -12,6 +12,8 @@
     --color-accent-hover: #A62A08;
     /* Etiketter för mtb, gravel och lvg */
     --color-highlight: #F9C846;
+    /* Särskilda element, t.ex punkten i footern för CykelNord */
+    --color-dot: #F8CA68;
     /* Typsnitten */
     --font-heading: 'Barlow Condensed', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -226,6 +228,8 @@ header {
     align-items: center;
     position: relative;
     overflow: hidden;
+    background-color: var(--color-dark);
+    /* Om bilden skulle laddas långsamt, backup färg */
     width: 100%;
     min-height: clamp(420px, 65vh, 675px);
 }
@@ -255,14 +259,22 @@ header {
 
 /* Hero-texten som ligger ovanpå bilden, i linje med övriga texter på startsidan */
 
-.hero-text {
+.hero-content {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
+    padding: 0;
+}
+
+.hero-text {
+    max-width: 620px;
+    width: 100%;
+    margin-right: auto;
     color: var(--color-surface);
-    padding: 3rem;
+    background-color: rgba(30, 32, 38, 0.85);
+    backdrop-filter: blur(4px);
+    padding: 1.25rem;
+    border-radius: 8px;
 }
 
 
@@ -272,12 +284,14 @@ header {
     max-width: 50ch;
     overflow-wrap: break-word;
     hyphens: auto;
+    color: var(--color-surface);
 }
 
 .hero-text h1 {
     max-width: 30ch;
     font-size: var(--text-h1);
     margin-bottom: 1rem;
+    color: var(--color-surface);
 }
 
 
@@ -1191,7 +1205,7 @@ img {
 /* Punkten framför CykelNord-namnet */
 
 .footer-span {
-    color: var(--color-accent);
+    color: var( --color-dot);
 }
 
 
@@ -1450,7 +1464,8 @@ img {
         background: linear-gradient( to top, rgba(30, 32, 38, 0.94) 0%, rgba(30, 32, 38, 0.72) 55%, rgba(30, 32, 38, 0.15) 100%);
     }
     .hero-text {
-        padding: 2rem 1.25rem 2.25rem;
+        width: 75%;
+        padding: 1rem 1rem;
     }
     .contact-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -1491,6 +1506,15 @@ img {
     }
     .main-nav ul {
         gap: 1.5rem;
+    }
+    /* Gör hero-texten mer anpassad till mobiler */
+    .hero-text {
+        width: 80%;
+        padding: 0.5rem 0.75rem;
+    }
+    /* Tar bort padding för att få ut texten mer till vänster */
+    .container.hero-content {
+        padding: 0;
     }
 }
 
