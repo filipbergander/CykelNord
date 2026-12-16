@@ -1081,6 +1081,26 @@ img {
 }
 
 
+/* */
+
+.entry-content {
+    max-width: 68ch;
+}
+
+.entry-content>*+* {
+    margin-top: 1rem;
+}
+
+.entry-content ul,
+.entry-content ol {
+    padding-left: 1.25rem;
+}
+
+.entry-content li+li {
+    margin-top: 0.4rem;
+}
+
+
 /* Sidfoten */
 
 .site-footer {
