@@ -158,6 +158,14 @@ header {
 }
 
 
+/* Egna storlekar på ikonerna från Google fonts icons */
+
+.material-symbols-outlined.icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+
 /* Visar inte ikonena för hamburgermenyn på desktop */
 
 #open-sidebarbutton,
@@ -370,7 +378,9 @@ img {
 /* Länken till att läsa mer om företaget på startsidan */
 
 .text-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     margin-top: 0.5rem;
     color: var(--color-dark);
     font-weight: 600;
@@ -380,6 +390,18 @@ img {
 
 .text-link:hover {
     color: var(--color-slate);
+}
+
+
+/* Underline på texten, men inte på ikonen */
+
+.text-link:has(.material-symbols-outlined) {
+    text-decoration: none;
+}
+
+.text-link:has(.material-symbols-outlined) span:not(.material-symbols-outlined) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 
