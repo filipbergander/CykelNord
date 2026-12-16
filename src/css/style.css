@@ -1383,6 +1383,10 @@ img {
         text-decoration: none;
         font-weight: 500;
     }
+    #navbar a:hover,
+    #navbar .nav-cta a:hover {
+        background-color: var(--color-highlight);
+    }
     /* Markera den aktiva sidan, skiljer sig från desktop*/
     #navbar a[aria-current="page"],
     #navbar .current_page_item>a {
@@ -1409,6 +1413,11 @@ img {
         color: var(--color-surface);
         border: 2px solid var(--color-accent);
         padding-left: 0.5rem;
+    }
+    .about-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
     }
 }
 
@@ -1531,6 +1540,18 @@ img {
     .site-logo {
         display: inline-flex;
         align-items: center;
+    }
+    /* Förminskar knapparna i hamburgermenyn */
+    #open-sidebarbutton {
+        min-height: 25px;
+        padding: 0.25rem 0.25rem;
+    }
+    #close-sidebarbutton {
+        min-height: 25px;
+        padding: 0.25rem 0.25rem;
+    }
+    .header-inner {
+        gap: 0.5rem;
     }
 }
 
