@@ -876,6 +876,45 @@ img {
 }
 
 
+/* FAQ med detaljer om cykelresorna */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 75ch;
+    margin-top: 1.5rem;
+}
+
+.faq-item {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+}
+
+.faq-item summary {
+    font-weight: 700;
+    color: var(--color-dark);
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+.faq-item summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.faq-item ul {
+    margin: 0.85rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+
 /* Sidfoten */
 
 .site-footer {
@@ -1103,8 +1142,10 @@ img {
         font-weight: 500;
     }
     /* Markera den aktiva sidan, skiljer sig från desktop*/
-    .navbar a[aria-current="page"] {
+    #navbar a[aria-current="page"],
+    #navbar .current_page_item>a {
         box-shadow: none;
+        background-color: var(--color-bg);
         border-left: 4px solid var(--color-accent);
         padding-left: 0.75rem;
         font-weight: 700;

@@ -10,7 +10,7 @@
       const navLinks = document.querySelectorAll("#navbar a");
 
       // Känner av om skärmstorleken på användarens enhet
-      const mobileQuery = window.matchMedia("(max-width: 900px)");
+      const mobileQuery = window.matchMedia("(max-width: 1200px)");
 
       // Gör huvudinnehållet och sidfoten ej tillgängliga när sidomenyn är öppen -> i mobilläge
       function setBackgroundInert(isInert) {
