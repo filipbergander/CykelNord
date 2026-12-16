@@ -353,10 +353,11 @@ img {
 }
 
 
-/* Intro-sektionen med bild */
+/* Intro-sektionen startsidan med bild samt om oss sidan */
 
 .about-intro {
     background-color: var(--color-bg);
+    align-items: center;
 }
 
 .about-intro img {
@@ -943,6 +944,131 @@ img {
 
 .page-jump-link {
     flex-shrink: 0;
+}
+
+.feature-list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.feature-list li {
+    position: relative;
+    padding-left: 1.35rem;
+}
+
+.feature-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+.fig-text {
+    font-size: var(--text-meta);
+    color: var(--color-slate);
+    margin-top: 0.5rem;
+}
+
+
+/* Detaljerade information om företaget med dt, dd */
+
+.fact-list {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.fact-item {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.fact-item dt {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-dark);
+}
+
+.fact-item dd {
+    margin: 0;
+    color: var(--color-slate);
+}
+
+
+/* Layout för om oss sidan */
+
+.about-figure {
+    margin: 0;
+    padding-bottom: 2rem;
+}
+
+.about-figure figcaption {
+    margin-top: 0.65rem;
+    text-align: center;
+}
+
+.rounded-img {
+    border-radius: var(--radius-md);
+}
+
+.about-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.about-cta p {
+    max-width: 50ch;
+    margin: 0;
+}
+
+.about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+
+/* Knapparna inom CTA längst ned på om oss sidan */
+
+.about-cta-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    border: 2px solid transparent;
+}
+
+.section-dark .btn-secondary {
+    background-color: transparent;
+    color: var(--color-surface);
+    border-color: var(--color-surface);
+}
+
+.section-dark .btn-secondary:hover {
+    background-color: var(--color-surface);
+    color: var(--color-dark);
+    border-color: var(--color-surface);
 }
 
 
