@@ -64,101 +64,36 @@
     </header>
     <!-- Huvudinnehållet på tillgänglighet-sidan -->
     <main>
-        <section class="page-header">
-            <div class="container">
-                <!-- Navigering för brödsmulor -->
-                <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
-                    <ol>
-                        <li>
-                            <a href="index.html">Hem</a>
-                            <span class="breadcrumb-separator" aria-hidden="true">/</span>
-                        </li>
-                        <li>Mekarskola</li>
-                    </ol>
-                </nav>
-                <div class="page-header-row">
-                    <div>
-                        <!--Huvudrubriken för sidan-->
-                        <p class="eyebrow">Praktiska kurser</p>
-                        <h1>Mekarskola i Sundsvall</h1>
-                        <p>Lär dig serva, justera och meka med din cykel. Vi erbjuder kurser i mindre grupper med verktyg och personlig handledning på plats.</p>
-                    </div>
-                    <a href="#faq" class="btn btn-secondary page-jump-link">Vanliga frågor<span class="material-symbols-outlined icon" aria-hidden="true">arrow_downward</span></a>
-                </div>
-            </div>
-        </section>
-        <!--Intro med information om mekarskolan-->
         <section class="section">
             <div class="container">
-                <div class="entry-content">
-                    <h2>Så fungerar våra mekarkurser</h2>
-                    <p>Vi håller till i verkstaden på <em>Verkstadsgatan 12 i Sundsvall</em> och jobbar i små grupper så att alla hinner skruva på sin egen cykel under handledning.</p>
+                <!--Information om tillgänglighet-->
+                <article class="legal-content">
+                    <p class="eyebrow">Information</p>
+                    <h1>Tillgänglighet</h1>
+                    <p class="legal-updated">Senast kontrollerad: <time datetime="2026-12-17">17 december 2026</time></p>
+                    <p>CykelNord vill att så många som möjligt ska kunna ta del av våra cykelresor, turer och kurser på webben. Vi strävar efter att webbplatsen ska uppfylla riktlinjerna i <strong>WCAG 2.1 nivå AA</strong>.</p>
+                    <!--Hur företaget och webbplatsen arbetar med tillgänglighet-->
+                    <h2>Så arbetar vi med tillgänglighet</h2>
                     <ul>
-                        <li><strong>Plats:</strong> Verkstadsgatan 12, Sundsvall</li>
-                        <li><strong>Tid:</strong> Kvällstid kl. 17:30–20:30</li>
-                        <li><strong>Utrustning:</strong> Cykelställ och verktyg finns att låna på plats</li>
+                        <li><strong>Tydliga kontraster:</strong> Färgpaletten är kontrollerad så att text och knappar har god kontrast mot bakgrunden.</li>
+                        <li><strong>Tangentbordsnavigering:</strong> Menyer, knappar och länkar går att nå och använda med tangentbord med synlig fokusmarkering.</li>
+                        <li><strong>Struktur och skärmläsare:</strong> Semantisk HTML, logisk rubrikordning, alternativa texter på bilder och anpassade ARIA-etiketter används.</li>
+                        <li><strong>Responsiv design:</strong> Layout och texter anpassar sig för mobil, surfplatta och dator utan att innehåll klipps av.</li>
                     </ul>
-                </div>
-            </div>
-        </section>
-        <!-- Datum för kommande mekarkurser -->
-        <section class="section section-dark">
-            <div class="container workshop-layout">
-                <div>
-                    <p class="eyebrow">Mekarskola</p>
-                    <h2>Meka själv, cykla mer</h2>
-                    <p class="workshop-text">Lär dig byta slang, justera växlar och ta hand om din cykel. Vi går igenom ett moment i taget, och du får öva på din egen cykel.</p>
-                    <a href="contact.html" class="btn btn-primary">Boka plats <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span></a>
-                </div>
-                <div class="workshop-dates">
-                    <h3>Kommande datum 2026</h3>
-                    <ul class="date-list">
-                        <!--Respektive mekarkurs-->
-                        <li class="date-item">
-                            <time datetime="2026-06-15">15 juni</time>
-                            <h4>Lär dig meka med en Gravelcykel</h4>
-                            <p class="meta-text">6 platser kvar</p>
-                        </li>
-                        <!--Respektive mekarkurs-->
-                        <li class="date-item">
-                            <time datetime="2026-06-22">22 juni</time>
-                            <h4>Laga punktering</h4>
-                            <p class="meta-text">Begränsat antal platser</p>
-                        </li>
-                        <!--Respektive mekarkurs-->
-                        <li class="date-item">
-                            <time datetime="2026-06-29">29 juni</time>
-                            <h4>Växlar &amp; bromsar</h4>
-                            <p class="meta-text">Begränsat antal platser</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <!--FAQ om mekarskolan-->
-        <section id="faq" class="section section-surface">
-            <div class="container">
-                <p class="eyebrow">Bra att veta</p>
-                <h2>Vanliga frågor om mekarskolan</h2>
-                <div class="faq-list">
-                    <!--Respektive fråga och svar-->
-                    <details class="faq-item">
-                        <summary>Behöver jag ta med egen cykel och egna verktyg?</summary>
-                        <ul>
-                            <li><strong>Cykel:</strong> Ta gärna med din egen cykel, helst tvättad innan, så tränar du direkt på dina egna cykeldelar.</li>
-                            <li><strong>Verktyg:</strong> Alla specialverktyg, mekställ och rengöringsmedel finns att låna på plats i verkstaden.</li>
-                            <li><strong>Reservdelar:</strong> Vanliga förbrukningsdelar som slang, kedja och bromsbelägg finns att köpa vid behov.</li>
-                        </ul>
-                    </details>
-                    <!--Respektive fråga och svar-->
-                    <details class="faq-item">
-                        <summary>Krävs det några förkunskaper?</summary>
-                        <ul>
-                            <li><strong>Inga förkunskaper:</strong> Våra grundkurser utgår från start och kräver ingen tidigare mekerfarenhet.</li>
-                            <li><strong>Små grupper:</strong> Med högst sex deltagare per gång hinner vi anpassa genomgången efter just din cykelmodell.</li>
-                        </ul>
-                    </details>
-                </div>
+                    <!--Om brister-->
+                    <h2>Kända brister</h2>
+                    <p>Vid vår senaste kontroll hittades inga kända brister som hindrar användning av webbplatsens innehåll. Om du ändå stöter på ett problem vill vi gärna veta det så att vi kan åtgärda det.</p>
+                    <!--Testverktyg som använts för att validera och se över tillgänglighet på webbplatsen-->
+                    <h2>Hur vi har testat webbplatsen</h2>
+                    <p>Webbplatsen har granskats genom egenkontroll med de automatiska testverktygen WAVE, axe DevTools, PageSpeed Insights samt W3C:s valideringstjänster för HTML och CSS.</p>
+                    <!--Hur användaren kan höra av sig för att rapportera om tillgänglighetsproblem-->
+                    <h2>Rapportera tillgänglighetsproblem</h2>
+                    <p>Hittar du något som inte fungerar som det ska, eller behöver du information i ett annat format? Kontakta oss via <a href="contact.html" class="text-link">kontaktsidan</a> eller direkt nedan:</p>
+                    <address class="legal-contact">
+                    <p>E-post: <a href="mailto:info@cykelnord.se" class="text-link" aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
+                    <p>Telefon: <a href="tel:+46771234567" class="text-link" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
+                </address>
+                </article>
             </div>
         </section>
     </main>
@@ -195,8 +130,9 @@
                 <section class="footer-section">
                     <h2>Kontakt</h2>
                     <address class="footer-contact">
-                           <p>Telefon: <a href="tel:+46771234567" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
-                        <p>E-post: <a href="mailto:info@cykelnord.se" aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
+                        <p>E-post: <a href="mailto:info@cykelnord.se"
+                                aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
+                        <p>Telefon: <a href="tel:+46771234567" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
                     </address>
                 </section>
             </div>
