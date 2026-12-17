@@ -146,6 +146,9 @@ header {
     padding: 0.875rem clamp(1rem, 8vw, 7.5rem);
 }
 
+
+/* Logotypen, som ligger till vänster om navigeringslänkarna*/
+
 .site-logo {
     display: inline-flex;
     align-items: center;
@@ -234,11 +237,17 @@ header {
     min-height: clamp(420px, 65vh, 675px);
 }
 
+
+/* Hero-bildens yta */
+
 .hero-picture {
     position: absolute;
     z-index: 0;
     inset: 0;
 }
+
+
+/* Själva hero-bilden, justerat vilken del av bilden som visas */
 
 .hero-picture img {
     width: 100%;
@@ -312,6 +321,9 @@ header {
     cursor: pointer;
 }
 
+
+/* Huvudknappen  */
+
 .btn-primary {
     background-color: var(--color-accent);
     color: var(--color-dark);
@@ -321,6 +333,9 @@ header {
 .main-nav .nav-cta a:hover {
     background-color: var(--color-highlight);
 }
+
+
+/* Sekundära knappar */
 
 .btn-secondary {
     margin-top: 2rem;
@@ -435,6 +450,9 @@ img {
     overflow-wrap: break-word;
     hyphens: auto;
 }
+
+
+/* Grid-system, två och tre kolumner */
 
 .grid-2 {
     display: grid;
@@ -551,6 +569,9 @@ img {
     color: var(--color-dark);
 }
 
+
+/* Korten med bilder och information */
+
 .card {
     display: flex;
     flex-direction: column;
@@ -571,6 +592,9 @@ img {
     hyphens: auto;
 }
 
+
+/* Kortens rubriker och text */
+
 .card-body h3 {
     margin: 0;
     line-height: 1.15;
@@ -580,6 +604,9 @@ img {
     margin: 0.125rem 0 0.5rem;
 }
 
+
+/*  Liten mindre text i korten*/
+
 .card-body .meta-text {
     margin: 0;
     font-family: var(--font-heading);
@@ -587,6 +614,9 @@ img {
     font-weight: 700;
     color: var(--color-slate);
 }
+
+
+/* Badges, inom korten namn för gravel/mtb/landsväg */
 
 .badge {
     display: inline-block;
@@ -612,6 +642,9 @@ img {
     align-items: start;
 }
 
+
+/* Text och rubriker */
+
 .workshop-text {
     color: var(--color-light);
     max-width: 60ch;
@@ -620,6 +653,9 @@ img {
 .workshop-dates h3 {
     margin-bottom: 1rem;
 }
+
+
+/* Datum */
 
 .date-list {
     display: flex;
@@ -652,6 +688,9 @@ img {
     hyphens: auto;
 }
 
+
+/* Tid */
+
 .date-item time {
     flex: 0 0 4.5rem;
     font-family: var(--font-heading);
@@ -666,6 +705,9 @@ img {
     overflow-wrap: break-word;
     text-align: right;
 }
+
+
+/* Sidhuvudet under navigeringsmenyn på varje undersida, rubrik och text samt brödsmulor  */
 
 .page-header {
     max-width: var(--container-max);
@@ -689,7 +731,7 @@ img {
 }
 
 
-/* Brödsmulor på undersidor */
+/* Brödsmulor på undersidorna */
 
 .breadcrumbs {
     margin-bottom: 3rem;
@@ -973,6 +1015,9 @@ img {
     border-radius: 2px;
 }
 
+
+/* Själva listorna, trycker in dem med padding-left */
+
 .faq-item ul {
     margin: 0.85rem 0 0;
     padding-left: 1.25rem;
@@ -1026,6 +1071,9 @@ img {
     border-radius: 50%;
     background-color: var(--color-accent);
 }
+
+
+/* Bildtext med figcaption under bilderna */
 
 .fig-text {
     font-size: var(--text-meta);
@@ -1137,7 +1185,7 @@ img {
 }
 
 
-/* */
+/* Innehåll på mekarsidan */
 
 .entry-content {
     max-width: 68ch;
@@ -1269,6 +1317,9 @@ img {
     padding-top: 1rem;
 }
 
+
+/* Visar inte overlayen till en början */
+
 #overlay {
     display: none;
     position: fixed;
@@ -1277,10 +1328,16 @@ img {
     z-index: 150;
 }
 
+
+/* Visar overlay när den får klassen show */
+
 #overlay.show {
     display: block;
     opacity: 1;
 }
+
+
+/* Döljer element som får klassen, för navigeringsmeny i mobilläge */
 
 .hidden {
     display: none !important;
