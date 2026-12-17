@@ -1156,6 +1156,10 @@ img {
     margin-top: 0.4rem;
 }
 
+.legal-content {
+    max-width: 60ch;
+}
+
 
 /* Sidfoten */
 
