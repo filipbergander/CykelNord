@@ -221,19 +221,18 @@
             </div>
         </section>
     </main>
-
     <!-- Sidfoten -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid footer-top">
                 <section class="footer-section">
-                    <h2>CykelNord<span class="footer-span">.</span></h2>
-                    <p>Guidade cykelresor, turer och inspiration i Sverige och Europa.</p>
+                    <h2>CykelNord<span class="footer-span" aria-hidden="true">.</span></h2>
+                    <p>Guidade cykelresor, turer och mekarskola i Sverige och Europa.</p>
                 </section>
                 <!-- Navigering -->
                 <section class="footer-section">
-                    <h2>Utforska</h2>
-                    <nav class="footer-nav" aria-label="Sidfotsmeny">
+                    <h2 id="footer-explore">Utforska</h2>
+                    <nav class="footer-nav" aria-labelledby="footer-explore">
                         <ul>
                             <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
                             <li><a href="workshops.html">Mekarskola</a></li>
@@ -241,17 +240,27 @@
                         </ul>
                     </nav>
                 </section>
+                <section class="footer-section">
+                    <h2 id="footer-terms">Villkor</h2>
+                    <nav class="footer-nav" aria-labelledby="footer-terms">
+                        <ul>
+                            <li><a href="privacy-policy.html">Integritetspolicy</a></li>
+                            <li><a href="accessibility.html">Tillgänglighet</a></li>
+                            <li><a href="user-terms.html">Användarvillkor</a></li>
+                        </ul>
+                    </nav>
+                </section>
                 <!-- Kontaktuppgifter -->
                 <section class="footer-section">
                     <h2>Kontakt</h2>
                     <address class="footer-contact">
-                           <p>Telefon: <a href="tel:0771234567">0771-23 45 67</a></p>
-                        <p>E-post: <a href="mailto:info@cykelnord.se">info@cykelnord.se</a></p>
+                           <p>Telefon: <a href="tel:+46771234567" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
+                        <p>E-post: <a href="mailto:info@cykelnord.se" aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
                     </address>
                 </section>
             </div>
             <div class="footer-bottom">
-                <p>Copyright &copy; 2026 CykelNord.</p>
+                <p>&copy; 2026 CykelNord.</p>
             </div>
         </div>
     </footer>

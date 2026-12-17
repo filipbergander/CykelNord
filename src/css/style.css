@@ -1178,7 +1178,7 @@ img {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.5fr repeat(1, 1fr);
     margin-bottom: 2rem;
     gap: var(--gap);
 }
@@ -1427,7 +1427,7 @@ img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1524,6 +1524,10 @@ img {
     /* Tar bort padding för att få ut texten mer till vänster */
     .container.hero-content {
         padding: 0;
+    }
+    /* Allt i en kolumn inom footern */
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 }
 

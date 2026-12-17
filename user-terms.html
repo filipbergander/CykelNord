@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CykelNord - Cykelresor och cykelturer i Sverige och Europa</title>
+    <meta name="description" content="CykelNord erbjuder guidade cykelresor, cykelturer och inspiration för cyklister i Sverige och Europa. Upptäck nya miljöer och äventyr på två hjul, från nybörjare till erfarna cyklister.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=arrow_downward,arrow_forward">
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/main.js" defer></script>
+    <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
+    <link rel="shortcut icon" href="images/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="CykelNord">
+    <link rel="manifest" href="images/favicon/site.webmanifest">
+</head>
+
+<body>
+    <!-- Header och huvudmenyn -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!--Logotyp som länk till startsidan-->
+            <a href="index.html" class="site-logo" aria-label="CykelNord - Till startsidan"><img src="images/logo/logotyp.png" alt="CykelNord logotyp" id="logo" width="260" height="71"></a>
+            <!--Knapp (hambugermeny) för att öppna navigeringsmenyn-->
+            <button type="button" id="open-sidebarbutton" class="nav-toggle" aria-controls="navbar" aria-expanded="false" aria-label="Öppna huvudmeny">
+                <!--Hamburgermenyn ikonen-->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Meny</span>
+            </button>
+            <!-- Huvudmenyn med navigeringslänkar-->
+            <nav class="main-nav" id="navbar" aria-label="Huvudmeny">
+                <!--Knapp för att stänga huvudmeny på mobiler-->
+                <button type="button" id="close-sidebarbutton" class="nav-close" aria-label="Stäng huvudmeny">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span>Stäng</span>
+                </button>
+                <!-- Navigeringslänkar -->
+                <ul>
+                    <li><a href="index.html">Hem</a></li>
+                    <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
+                    <li><a href="workshops.html">Mekarskola</a></li>
+                    <li><a href="news.html">Nyheter</a></li>
+                    <li><a href="about.html">Om oss</a></li>
+                    <li class="nav-cta"><a href="contact.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!--Overlay för mobilläge-->
+        <div id="overlay" aria-hidden="true"></div>
+    </header>
+    <!-- Huvudinnehållet på mekarskola-sidan -->
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <!-- Navigering för brödsmulor -->
+                <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
+                    <ol>
+                        <li>
+                            <a href="index.html">Hem</a>
+                            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                        </li>
+                        <li>Mekarskola</li>
+                    </ol>
+                </nav>
+                <div class="page-header-row">
+                    <div>
+                        <!--Huvudrubriken för sidan-->
+                        <p class="eyebrow">Praktiska kurser</p>
+                        <h1>Mekarskola i Sundsvall</h1>
+                        <p>Lär dig serva, justera och meka med din cykel. Vi erbjuder kurser i mindre grupper med verktyg och personlig handledning på plats.</p>
+                    </div>
+                    <a href="#faq" class="btn btn-secondary page-jump-link">Vanliga frågor<span class="material-symbols-outlined icon" aria-hidden="true">arrow_downward</span></a>
+                </div>
+            </div>
+        </section>
+        <!--Intro med information om mekarskolan-->
+        <section class="section">
+            <div class="container">
+                <div class="entry-content">
+                    <h2>Så fungerar våra mekarkurser</h2>
+                    <p>Vi håller till i verkstaden på <em>Verkstadsgatan 12 i Sundsvall</em> och jobbar i små grupper så att alla hinner skruva på sin egen cykel under handledning.</p>
+                    <ul>
+                        <li><strong>Plats:</strong> Verkstadsgatan 12, Sundsvall</li>
+                        <li><strong>Tid:</strong> Kvällstid kl. 17:30–20:30</li>
+                        <li><strong>Utrustning:</strong> Cykelställ och verktyg finns att låna på plats</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- Datum för kommande mekarkurser -->
+        <section class="section section-dark">
+            <div class="container workshop-layout">
+                <div>
+                    <p class="eyebrow">Mekarskola</p>
+                    <h2>Meka själv, cykla mer</h2>
+                    <p class="workshop-text">Lär dig byta slang, justera växlar och ta hand om din cykel. Vi går igenom ett moment i taget, och du får öva på din egen cykel.</p>
+                    <a href="contact.html" class="btn btn-primary">Boka plats <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span></a>
+                </div>
+                <div class="workshop-dates">
+                    <h3>Kommande datum 2026</h3>
+                    <ul class="date-list">
+                        <!--Respektive mekarkurs-->
+                        <li class="date-item">
+                            <time datetime="2026-06-15">15 juni</time>
+                            <h4>Lär dig meka med en Gravelcykel</h4>
+                            <p class="meta-text">6 platser kvar</p>
+                        </li>
+                        <!--Respektive mekarkurs-->
+                        <li class="date-item">
+                            <time datetime="2026-06-22">22 juni</time>
+                            <h4>Laga punktering</h4>
+                            <p class="meta-text">Begränsat antal platser</p>
+                        </li>
+                        <!--Respektive mekarkurs-->
+                        <li class="date-item">
+                            <time datetime="2026-06-29">29 juni</time>
+                            <h4>Växlar &amp; bromsar</h4>
+                            <p class="meta-text">Begränsat antal platser</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!--FAQ om mekarskolan-->
+        <section id="faq" class="section section-surface">
+            <div class="container">
+                <p class="eyebrow">Bra att veta</p>
+                <h2>Vanliga frågor om mekarskolan</h2>
+                <div class="faq-list">
+                    <!--Respektive fråga och svar-->
+                    <details class="faq-item">
+                        <summary>Behöver jag ta med egen cykel och egna verktyg?</summary>
+                        <ul>
+                            <li><strong>Cykel:</strong> Ta gärna med din egen cykel, helst tvättad innan, så tränar du direkt på dina egna cykeldelar.</li>
+                            <li><strong>Verktyg:</strong> Alla specialverktyg, mekställ och rengöringsmedel finns att låna på plats i verkstaden.</li>
+                            <li><strong>Reservdelar:</strong> Vanliga förbrukningsdelar som slang, kedja och bromsbelägg finns att köpa vid behov.</li>
+                        </ul>
+                    </details>
+                    <!--Respektive fråga och svar-->
+                    <details class="faq-item">
+                        <summary>Krävs det några förkunskaper?</summary>
+                        <ul>
+                            <li><strong>Inga förkunskaper:</strong> Våra grundkurser utgår från start och kräver ingen tidigare mekerfarenhet.</li>
+                            <li><strong>Små grupper:</strong> Med högst sex deltagare per gång hinner vi anpassa genomgången efter just din cykelmodell.</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Sidfoten -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid footer-top">
+                <section class="footer-section">
+                    <h2>CykelNord<span class="footer-span" aria-hidden="true">.</span></h2>
+                    <p>Guidade cykelresor, turer och mekarskola i Sverige och Europa.</p>
+                </section>
+                <!-- Navigering -->
+                <section class="footer-section">
+                    <h2 id="footer-explore">Utforska</h2>
+                    <nav class="footer-nav" aria-labelledby="footer-explore">
+                        <ul>
+                            <li><a href="cyclingtrips.html">Cykelresor &amp; turer</a></li>
+                            <li><a href="workshops.html">Mekarskola</a></li>
+                            <li><a href="news.html">Nyheter</a></li>
+                        </ul>
+                    </nav>
+                </section>
+                <section class="footer-section">
+                    <h2 id="footer-terms">Villkor</h2>
+                    <nav class="footer-nav" aria-labelledby="footer-terms">
+                        <ul>
+                            <li><a href="privacy-policy.html">Integritetspolicy</a></li>
+                            <li><a href="accessibility.html">Tillgänglighet</a></li>
+                            <li><a href="user-terms.html" aria-current="page">Användarvillkor</a></li>
+                        </ul>
+                    </nav>
+                </section>
+                <!-- Kontaktuppgifter -->
+                <section class="footer-section">
+                    <h2>Kontakt</h2>
+                    <address class="footer-contact">
+                           <p>Telefon: <a href="tel:+46771234567" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
+                        <p>E-post: <a href="mailto:info@cykelnord.se" aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
+                    </address>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CykelNord.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
