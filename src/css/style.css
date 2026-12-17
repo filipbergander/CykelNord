@@ -1156,8 +1156,34 @@ img {
     margin-top: 0.4rem;
 }
 
+
+/* Information kring tillgänglighet, integritetspolicy och bokningsvillkor */
+
 .legal-content {
-    max-width: 60ch;
+    background-color: var(--color-surface);
+    box-shadow: var(--boxshadow-card);
+    border-radius: var(--radius-md);
+    margin-inline: auto;
+    max-width: 65ch;
+    padding: 1.5rem;
+}
+
+.legal-content h2 {
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+
+/* Line-height lite högre på texterna för dessa sidor */
+
+.legal-content p,
+.legal-content li {
+    line-height: var(--lineheight-body);
+}
+
+.legal-content p {
+    margin-top: 0rem;
+    margin-bottom: 0.5rem;
 }
 
 
