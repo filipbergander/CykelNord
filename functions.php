@@ -4,7 +4,8 @@
 function cykelnord_register_menus() {
     register_nav_menus(array(
         'main-menu' => 'Huvudmeny',
-        'footer-menu' => 'Sidfotsmeny'
+        'footer-explore' => 'Sidfot - Utforska',
+        'footer-terms' => 'Sidfot - Villkor',
     ));
 }
 add_action('after_setup_theme', 'cykelnord_register_menus');
