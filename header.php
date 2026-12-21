@@ -12,10 +12,13 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hämtar in externa fonter från google fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=arrow_downward,arrow_forward">
+    <!-- Hämtar in css och js -->
     <link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/src/css/style.css">
     <script src="<?php echo get_template_directory_uri(); ?>/src/js/main.js" defer></script>
+    <!-- Länkar till favicon och wp-head -->
     <?php get_template_part('favicon') ?>
     <?php wp_head(); ?>
 </head>
@@ -54,7 +57,7 @@
                     </svg>
                     <span>Stäng</span>
                 </button>
-
+                <!-- Skriver ut navigeringsmenyn -->
                 <?php
                 wp_nav_menu(
                     array(
@@ -67,7 +70,6 @@
                 ?>
             </nav>
         </div>
-
         <!-- Overlay för mobilläge -->
         <div id="overlay" aria-hidden="true"></div>
     </header>

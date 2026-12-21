@@ -16,6 +16,14 @@ function cykelnord_setup() {
 }
 add_action('after_setup_theme', 'cykelnord_setup');
 
+// Aktiverar dynamsik headerbild
+add_theme_support('custom-header', array(
+    'width' => 1920,
+    'height' => 951,
+    'flex-height' => true,
+    'flex-width' => true,
+    'header-text' => false
+));
 
 // Aktiverar bilder
 add_theme_support('post-thumbnails');
