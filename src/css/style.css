@@ -633,6 +633,63 @@ img {
 }
 
 
+/* Header och innehåll för enskilda cykelresor */
+
+.trip-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.trip-header>* {
+    margin: 0;
+}
+
+
+/* Ger tillbaka-länken och knappen för att boka resan/ställa fråga lite mer utrymme */
+
+.trip-header .text-link {
+    margin-bottom: 0.5rem;
+}
+
+.trip-header .btn {
+    margin-top: 0.75rem;
+}
+
+.cykelresa .section-surface {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+
+/* Egen, tajtare padding på brödtexten */
+
+.trip-details {
+    margin: 0 auto;
+    max-width: var(--container-max);
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.trip-details-heading {
+    margin: 0 0 0.75rem;
+}
+
+.trip-content {
+    max-width: 70ch;
+    hyphens: none;
+}
+
+
+/* Hindrar extra glapp ovanför första stycket eller listan i the_content() */
+
+.trip-content> :first-child {
+    margin-top: 0;
+}
+
+
 /* Mekarskola & datumlistan */
 
 .workshop-layout {
@@ -1283,7 +1340,7 @@ img {
 /* Punkten framför CykelNord-namnet */
 
 .footer-span {
-    color: var( --color-dot);
+    color: var(--color-dot);
 }
 
 
@@ -1561,7 +1618,7 @@ img {
     }
     /* Mörkare toning nerifrån och upp bakom texten */
     .hero::after {
-        background: linear-gradient( to top, rgba(30, 32, 38, 0.94) 0%, rgba(30, 32, 38, 0.72) 55%, rgba(30, 32, 38, 0.15) 100%);
+        background: linear-gradient(to top, rgba(30, 32, 38, 0.94) 0%, rgba(30, 32, 38, 0.72) 55%, rgba(30, 32, 38, 0.15) 100%);
     }
     .hero-text {
         width: 75%;

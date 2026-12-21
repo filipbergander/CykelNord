@@ -84,7 +84,7 @@ $theme_uri = get_template_directory_uri();
                         </a>
                     </div>
                     <?php if (has_post_thumbnail()) : ?>
-                        <?php the_post_thumbnail('large', array('class' => 'rounded-img')); ?>
+                        <?php the_post_thumbnail('cykelnord-card', array('loading' => 'lazy')); ?>
                     <?php else : ?>
                         <img
                             src="<?php echo esc_url($theme_uri . '/images/intro/intro-image.jpg'); ?>"
@@ -101,61 +101,94 @@ $theme_uri = get_template_directory_uri();
                     <p class="eyebrow"><?php echo esc_html($trips_eyebrow); ?></p>
                     <h2><?php echo esc_html($trips_heading); ?></h2>
                     <p><?php echo esc_html($trips_intro); ?></p>
-                    <!-- Respektive resa/tur -->
-                    <div class="grid-3 section-cards">
-                        <article class="card">
-                            <img src="<?php echo esc_url($theme_uri . '/images/trips/gravel-trip.jpg'); ?>" alt="Gravelcyklist på skogsväg" width="800" height="600" loading="lazy">
-                            <div class="card-body">
-                                <span class="badge">Gravel</span>
-                                <h3>Graveläventyr</h3>
-                                <p class="meta-text">65 km &middot; 480 hm</p>
-                                <div class="card-footer">
-                                    <span class="card-price">995 kr</span>
-                                    <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="btn btn-primary" aria-label="Se resan: Graveläventyr">
-                                        Se resan
-                                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                        <!-- Respektive resa/tur -->
-                        <article class="card">
-                            <img src="<?php echo esc_url($theme_uri . '/images/trips/mtb-trip.jpg'); ?>" alt="MTB-cyklist på stig" width="800" height="600" loading="lazy">
-                            <div class="card-body">
-                                <span class="badge">MTB</span>
-                                <h3>Stigarna i Åre</h3>
-                                <p class="meta-text">38 km &middot; 900 hm</p>
-                                <div class="card-footer">
-                                    <span class="card-price">1 295 kr</span>
-                                    <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="btn btn-primary" aria-label="Se resan: Stigarna i Åre">
-                                        Se resan
-                                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                        <!-- Respektive resa/tur -->
-                        <article class="card">
-                            <img src="<?php echo esc_url($theme_uri . '/images/trips/road-trip.jpg'); ?>" alt="Landsvägscyklister på väg" width="800" height="600" loading="lazy">
-                            <div class="card-body">
-                                <span class="badge">Landsväg</span>
-                                <h3>Alnö runt</h3>
-                                <p class="meta-text">60 km &middot; 400 hm</p>
-                                <div class="card-footer">
-                                    <span class="card-price">890 kr</span>
-                                    <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="btn btn-primary" aria-label="Se resan: Alnö runt">
-                                        Se resan
-                                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <!-- För att gå till alla resor och turer -->
-                    <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="btn btn-secondary">
-                        Alla cykelresor &amp; turer
-                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
-                    </a>
+                    <!-- Utvalda cykelresor som lagts till via adminpanelen -->
+                    <?php
+                    // Antalet poster av publicerade cykelresor
+                    $trip_counts         = wp_count_posts('cykelresa');
+                    $has_published_trips = isset($trip_counts->publish) && (int) $trip_counts->publish > 0;
+                    // Loopar igenom och visar de tre senast publicerade resorna
+                    $featured_trips = new WP_Query(
+                        array(
+                            'post_type'      => 'cykelresa',
+                            'post_status'    => 'publish',
+                            'posts_per_page' => 3,
+                            'orderby'        => 'date',
+                            'order'          => 'DESC',
+                            'meta_query'     => array(
+                                array(
+                                    'key'   => 'featured',
+                                    'value' => '1',
+                                ),
+                            ),
+                        )
+                    );
+                    // Om det finns utvalda resor så skrivs de ut med de anpassade fälten
+                    if ($featured_trips->have_posts()) :
+                    ?>
+                        <div class="grid-3 section-cards">
+                            <?php
+                            while ($featured_trips->have_posts()) :
+                                $featured_trips->the_post();
+                                $trip_id   = get_the_ID();
+                                $badge     = get_post_meta($trip_id, 'badge', true);
+                                $distance  = get_post_meta($trip_id, 'distance', true);
+                                $elevation = get_post_meta($trip_id, 'elevation', true);
+                                $price     = get_post_meta($trip_id, 'price', true);
+
+                                // Lägger till distans och höjd om de blivit angivna via admin annars visas de inte
+                                $meta_parts = array();
+                                if ($distance !== '') {
+                                    $meta_parts[] = esc_html($distance);
+                                }
+                                if ($elevation !== '') {
+                                    $meta_parts[] = esc_html($elevation);
+                                }
+                            ?>
+                                <!-- Det dynamiska innehållet för varje cykelresa -->
+                                <article class="card">
+                                    <?php if (has_post_thumbnail()) : ?>
+                                        <?php the_post_thumbnail('cykelnord-card', array('loading' => 'lazy')); ?>
+                                    <?php endif; ?>
+                                    <div class="card-body">
+                                        <!-- Skriver ut badge om den finns -->
+                                        <?php if ($badge !== '') : ?>
+                                            <span class="badge"><?php echo esc_html($badge); ?></span>
+                                        <?php endif; ?>
+                                        <h3><?php the_title(); ?></h3>
+                                        <!-- Skriver ut distans och höjdskillnad om de finns -->
+                                        <?php if (! empty($meta_parts)) : ?>
+                                            <p class="meta-text"><?php echo implode(' &middot; ', $meta_parts); ?></p>
+                                        <?php endif; ?>
+                                        <div class="card-footer">
+                                            <!-- Skriver ut pris om det finns -->
+                                            <?php if ($price !== '') : ?>
+                                                <span class="card-price"><?php echo esc_html($price); ?></span>
+                                            <?php endif; ?>
+                                            <!-- Länk till den enskilda resan -->
+                                            <a href="<?php the_permalink(); ?>" class="btn btn-primary" aria-label="Se resan: <?php the_title_attribute(); ?>">
+                                                Se resan
+                                                <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            <?php
+                            endwhile;
+                            wp_reset_postdata();
+                            ?>
+                        </div>
+                    <?php elseif ($has_published_trips) : ?>
+                        <p>Inga utvalda cykelresor är markerade just nu.</p>
+                    <?php else : ?>
+                        <p>Inga cykelresor har publicerats än.</p>
+                    <?php endif; ?>
+                    <!-- Om det finns publicerade resor, så går det navigera till dem via knapp med länk -->
+                    <?php if ($has_published_trips) : ?>
+                        <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="btn btn-secondary">
+                            Alla cykelresor &amp; turer
+                            <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </section>
             <!-- Mekarskolan och kommande datum -->
@@ -216,7 +249,7 @@ $theme_uri = get_template_directory_uri();
                                 <!-- Skriver ut bilderna med lazy loading -->
                                 <article class="card">
                                     <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('medium_large', array('loading' => 'lazy')); ?>
+                                        <?php the_post_thumbnail('cykelnord-card', array('loading' => 'lazy')); ?>
                                     <?php endif; ?>
                                     <div class="card-body">
                                         <time datetime="<?php echo esc_attr(get_the_date('Y-m-d')); ?>" class="meta-text">

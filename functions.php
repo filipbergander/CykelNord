@@ -30,6 +30,10 @@ add_theme_support('custom-header', array(
 // Aktiverar bilder
 add_theme_support('post-thumbnails');
 
+// Lägger till bildformat för kort på cykelresor
+add_image_size( 'cykelnord-card', 800, 600, true );
+
+
 /* Skapar så att det går att lägga till egna typer av inlägg för cykelresor och workshops
  Dyker upp i adminpanelen som egna menyer */
 function cykelnord_register_simple_types()
@@ -46,7 +50,7 @@ function cykelnord_register_simple_types()
             'has_archive'  => false,
             'rewrite'      => array('slug' => 'cykelresa'),
             'menu_icon'    => 'dashicons-location-alt',
-            'supports'     => array('title', 'editor', 'thumbnail', 'custom-fields'),
+            'supports'     => array('title', 'editor', 'excerpt', 'thumbnail', 'custom-fields'),
             'show_in_rest' => true,
         )
     );

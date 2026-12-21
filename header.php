@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Hämtar in externa fonter från google fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=arrow_downward,arrow_forward">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=arrow_downward,arrow_forward,arrow_back,arrow_upward,close,menu&display=swap">
     <!-- Hämtar in css och js -->
     <link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/src/css/style.css">
     <script src="<?php echo get_template_directory_uri(); ?>/src/js/main.js" defer></script>
