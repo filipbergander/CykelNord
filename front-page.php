@@ -300,6 +300,7 @@ $theme_uri = get_template_directory_uri();
                                             <?php echo esc_html(get_the_date('j F Y')); ?>
                                         </time>
                                         <h3><?php the_title(); ?></h3>
+                                        
                                         <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 18, '...')); ?></p>
                                         <a href="<?php the_permalink(); ?>" class="btn btn-secondary" aria-label="<?php echo esc_attr('Läs mer om ' . get_the_title()); ?>">
                                             Läs mer

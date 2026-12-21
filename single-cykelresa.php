@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Mall för enskilda och specifika cykelresor
+ * Mall för enskilda och specifika cykelresor/turer
  */
 get_header();
 ?>
