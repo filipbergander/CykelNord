@@ -25,6 +25,7 @@ $theme_uri = get_template_directory_uri();
             $workshops_eyebrow       = get_post_meta($page_id, 'workshops_eyebrow', true) ?: 'Mekarskola';
             $workshops_heading       = get_post_meta($page_id, 'workshops_heading', true) ?: 'Meka själv, cykla mer';
             $workshops_text          = get_post_meta($page_id, 'workshops_text', true) ?: 'Lär dig byta slang, justera växlar och ta hand om din cykel. Vi går igenom ett moment i taget, och du får öva på din egen cykel.';
+            // Skriver ut kommande datum med året dynamiskt, om inget annat lagts till i custom-fields på wp-admin
             $workshops_dates_heading = get_post_meta($page_id, 'workshops_dates_heading', true) ?: ('Kommande datum ' . wp_date('Y'));
     ?>
             <!-- Hero med bild och texten ovanpå -->
@@ -177,8 +178,9 @@ $theme_uri = get_template_directory_uri();
                             wp_reset_postdata();
                             ?>
                         </div>
+                        <!-- Om det inte finns några publicerade resor visas alternativ text -->
                     <?php elseif ($has_published_trips) : ?>
-                        <p>Inga utvalda cykelresor är markerade just nu.</p>
+                        <p>Inga utvalda cykelresor finns tillgängliga just nu.</p>
                     <?php else : ?>
                         <p>Inga cykelresor har publicerats än.</p>
                     <?php endif; ?>
@@ -195,7 +197,7 @@ $theme_uri = get_template_directory_uri();
             <section class="section section-dark">
                 <div class="container workshop-layout">
                     <div>
-                        <p class="eyebrow"><?php echo esc_html($workshops_eyebrow); ?></p>
+                        <p class="eyebrow">Mekarskola</p>
                         <h2><?php echo esc_html($workshops_heading); ?></h2>
                         <p class="workshop-text"><?php echo esc_html($workshops_text); ?></p>
                         <a href="<?php echo esc_url(home_url('/mekarskola/')); ?>" class="btn btn-primary">
@@ -203,26 +205,68 @@ $theme_uri = get_template_directory_uri();
                             <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
                         </a>
                     </div>
-                    <!-- Kommande datum -->
                     <div class="workshop-dates">
                         <h3><?php echo esc_html($workshops_dates_heading); ?></h3>
-                        <ul class="date-list">
-                            <li class="date-item">
-                                <time datetime="2026-06-15">15 juni</time>
-                                <h4>Lär dig meka med en Gravelcykel</h4>
-                                <p class="meta-text">6 platser kvar</p>
-                            </li>
-                            <li class="date-item">
-                                <time datetime="2026-06-22">22 juni</time>
-                                <h4>Laga punktering</h4>
-                                <p class="meta-text">Begränsat antal platser</p>
-                            </li>
-                            <li class="date-item">
-                                <time datetime="2026-06-29">29 juni</time>
-                                <h4>Växlar &amp; bromsar</h4>
-                                <p class="meta-text">Begränsat antal platser</p>
-                            </li>
-                        </ul>
+                        <!-- Hämtar de 3 kommande workshopsen sorterat efter nästkommande datum från adminpanelen -->
+                        <?php
+                        $today = wp_date('Y-m-d');
+                        $upcoming_workshops = new WP_Query(
+                            array(
+                                'post_type'      => 'workshop',
+                                'post_status'    => 'publish',
+                                'posts_per_page' => 3,
+                                'meta_key'       => 'workshop_date',
+                                'meta_type'      => 'DATE',
+                                'orderby'        => 'meta_value',
+                                'order'          => 'ASC',
+                                'meta_query'     => array(
+                                    array(
+                                        'key'     => 'workshop_date',
+                                        'value'   => $today,
+                                        'compare' => '>=', // Passerade datum kommer inte visas
+                                        'type'    => 'DATE',
+                                    ),
+                                ),
+                            )
+                        );
+                        // Om det finns kommande datum för mekarskolan så skrivs de ut med datum, titel och antal platser
+                        if ($upcoming_workshops->have_posts()) :
+                        ?>
+                            <ul class="date-list">
+                                <?php
+                                while ($upcoming_workshops->have_posts()) :
+                                    $upcoming_workshops->the_post();
+                                    $workshop_id    = get_the_ID();
+                                    // Datum och antal platser hämtas från custom fields som lagts till via adminpanelen
+                                    $workshop_date  = trim((string) get_post_meta($workshop_id, 'workshop_date', true));
+                                    $workshop_spots = trim((string) get_post_meta($workshop_id, 'workshop_spots', true));
+                                    // Kontrollerar att datumet är med formatet ÅÅÅÅ-MM-DD och gör det läsbart som t.ex 15 januari
+                                    $formatted_date = $workshop_date;
+                                    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $workshop_date)) {
+                                        $timestamp = strtotime($workshop_date . ' 12:00:00');// Klockslaget 12 läggs till för att undvika tidszonsförskjutning
+                                        
+                                        if ($timestamp !== false) {
+                                            $formatted_date = wp_date('j F', $timestamp);
+                                        }
+                                    }
+                                ?>
+                                    <!-- Skriver ut respektive workshop -->
+                                    <li class="date-item">
+                                        <time datetime="<?php echo esc_attr($workshop_date); ?>"><?php echo esc_html($formatted_date); ?></time>
+                                        <h4><?php the_title(); ?></h4>
+                                        <?php if ($workshop_spots !== '') : ?>
+                                            <p class="meta-text"><?php echo esc_html($workshop_spots); ?></p>
+                                        <?php endif; ?>
+                                    </li>
+                                <?php
+                                endwhile;
+                                wp_reset_postdata();
+                                ?>
+                            </ul>
+                            <!-- Alternativt textmeddelande om inga kommande datum för mekarskolan finns -->
+                        <?php else : ?>
+                            <p>Inga kommande datum är inplanerade just nu.</p>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>
