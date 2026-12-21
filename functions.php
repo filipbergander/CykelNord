@@ -1,7 +1,8 @@
 <?php
 
 // Lägger till navigeringsmenyer
-function cykelnord_register_menus() {
+function cykelnord_register_menus()
+{
     register_nav_menus(array(
         'main-menu' => 'Huvudmeny',
         'footer-explore' => 'Sidfot - Utforska',
@@ -11,7 +12,8 @@ function cykelnord_register_menus() {
 add_action('after_setup_theme', 'cykelnord_register_menus');
 
 // Dynamisk titel som skiljer sig mellan sidor -> för SEO
-function cykelnord_setup() {
+function cykelnord_setup()
+{
     add_theme_support('title-tag');
 }
 add_action('after_setup_theme', 'cykelnord_setup');
@@ -27,3 +29,41 @@ add_theme_support('custom-header', array(
 
 // Aktiverar bilder
 add_theme_support('post-thumbnails');
+
+/* Skapar så att det går att lägga till egna typer av inlägg för cykelresor och workshops
+ Dyker upp i adminpanelen som egna menyer */
+function cykelnord_register_simple_types()
+{
+    // Cykelresor
+    register_post_type(
+        'cykelresa',
+        array(
+            'labels'       => array(
+                'name'          => 'Cykelresor',
+                'singular_name' => 'Cykelresa',
+            ),
+            'public'       => true,
+            'has_archive'  => false,
+            'rewrite'      => array('slug' => 'cykelresa'),
+            'menu_icon'    => 'dashicons-location-alt',
+            'supports'     => array('title', 'editor', 'thumbnail', 'custom-fields'),
+            'show_in_rest' => true,
+        )
+    );
+    // Workshops 
+    register_post_type(
+        'workshop',
+        array(
+            'labels'       => array(
+                'name'          => 'Workshops',
+                'singular_name' => 'Workshop',
+            ),
+            'public'       => false,
+            'show_ui'      => true,
+            'menu_icon'    => 'dashicons-admin-tools',
+            'supports'     => array('title', 'editor', 'custom-fields'),
+            'show_in_rest' => true,
+        )
+    );
+}
+add_action('init', 'cykelnord_register_simple_types');

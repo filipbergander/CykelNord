@@ -12,14 +12,17 @@ $theme_uri = get_template_directory_uri();
     if (have_posts()) :
         while (have_posts()) :
             the_post();
+            // Alla anpassade fält på startsidan, går även att skriva dynamiskt genom custom-fields i wp-admin annars default-värde likt nedan
             $page_id                 = get_the_ID();
             $hero_heading            = get_post_meta($page_id, 'hero_heading', true) ?: 'Cykelresor och cykelturer i Sverige och Europa';
             $hero_text               = get_post_meta($page_id, 'hero_text', true) ?: 'Upptäck guidade turer på landsväg, gravel och MTB eller lär dig serva din egen cykel i vår mekarskola.';
             $about_heading           = get_post_meta($page_id, 'about_heading', true) ?: 'Fler fina dagar i sadeln';
             $about_text              = get_post_meta($page_id, 'about_content', true) ?: 'Vi erbjuder guidade cykelresor, cykelturer och inspiration för cyklister i Sverige och Europa. Oavsett om du är nybörjare eller erfaren cyklist, har vi något för dig. Upptäck nya miljöer och äventyr på två hjul!';
+            $about_eyebrow            = get_post_meta($page_id, 'about_eyebrow', true) ?: 'Om CykelNord';
             $trips_eyebrow           = get_post_meta($page_id, 'trips_eyebrow', true) ?: 'Våra guidade turer';
             $trips_heading           = get_post_meta($page_id, 'trips_heading', true) ?: 'Utvalda cykelresor';
             $trips_intro             = get_post_meta($page_id, 'trips_intro', true) ?: 'Tre sätt att upptäcka nya vägar: gravel, MTB och landsväg.';
+            $workshops_eyebrow       = get_post_meta($page_id, 'workshops_eyebrow', true) ?: 'Mekarskola';
             $workshops_heading       = get_post_meta($page_id, 'workshops_heading', true) ?: 'Meka själv, cykla mer';
             $workshops_text          = get_post_meta($page_id, 'workshops_text', true) ?: 'Lär dig byta slang, justera växlar och ta hand om din cykel. Vi går igenom ett moment i taget, och du får öva på din egen cykel.';
             $workshops_dates_heading = get_post_meta($page_id, 'workshops_dates_heading', true) ?: ('Kommande datum ' . wp_date('Y'));
@@ -72,7 +75,7 @@ $theme_uri = get_template_directory_uri();
             <section class="section about-intro">
                 <div class="container grid-2">
                     <div>
-                        <p class="eyebrow">Om CykelNord</p>
+                        <p class="eyebrow"><?php echo esc_html($about_eyebrow); ?></p>
                         <h2><?php echo esc_html($about_heading); ?></h2>
                         <p><?php echo esc_html($about_text); ?></p>
                         <a href="<?php echo esc_url(home_url('/om-oss/')); ?>" class="text-link">
@@ -159,7 +162,7 @@ $theme_uri = get_template_directory_uri();
             <section class="section section-dark">
                 <div class="container workshop-layout">
                     <div>
-                        <p class="eyebrow">Mekarskola</p>
+                        <p class="eyebrow"><?php echo esc_html($workshops_eyebrow); ?></p>
                         <h2><?php echo esc_html($workshops_heading); ?></h2>
                         <p class="workshop-text"><?php echo esc_html($workshops_text); ?></p>
                         <a href="<?php echo esc_url(home_url('/mekarskola/')); ?>" class="btn btn-primary">
@@ -210,7 +213,7 @@ $theme_uri = get_template_directory_uri();
                             while ($latest_news->have_posts()) :
                                 $latest_news->the_post();
                         ?>
-                            <!-- Skriver ut bilderna med lazy loading -->
+                                <!-- Skriver ut bilderna med lazy loading -->
                                 <article class="card">
                                     <?php if (has_post_thumbnail()) : ?>
                                         <?php the_post_thumbnail('medium_large', array('loading' => 'lazy')); ?>
@@ -230,7 +233,7 @@ $theme_uri = get_template_directory_uri();
                             <?php
                             endwhile;
                             wp_reset_postdata();
-                            // Om inga nyheter finns publicerade visas denna text
+                        // Om inga nyheter finns publicerade visas denna text
                         else :
                             ?>
                             <p>Inga nyheter har publicerats.</p>
