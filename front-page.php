@@ -209,7 +209,7 @@ $theme_uri = get_template_directory_uri();
                         <h3><?php echo esc_html($workshops_dates_heading); ?></h3>
                         <!-- Hämtar de 3 kommande workshopsen sorterat efter nästkommande datum från adminpanelen -->
                         <?php
-                        $today = wp_date('Y-m-d');
+                        $today = wp_date('Y-m-d'); // Dagens datum
                         $upcoming_workshops = new WP_Query(
                             array(
                                 'post_type'      => 'workshop',
@@ -244,7 +244,7 @@ $theme_uri = get_template_directory_uri();
                                     $formatted_date = $workshop_date;
                                     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $workshop_date)) {
                                         $timestamp = strtotime($workshop_date . ' 12:00:00');// Klockslaget 12 läggs till för att undvika tidszonsförskjutning
-                                        
+
                                         if ($timestamp !== false) {
                                             $formatted_date = wp_date('j F', $timestamp);
                                         }

@@ -31,7 +31,7 @@ add_theme_support('custom-header', array(
 add_theme_support('post-thumbnails');
 
 // Lägger till bildformat för kort på cykelresor
-add_image_size( 'cykelnord-card', 800, 600, true );
+add_image_size('cykelnord-card', 800, 600, true);
 
 
 /* Skapar så att det går att lägga till egna typer av inlägg för cykelresor och workshops
@@ -71,3 +71,73 @@ function cykelnord_register_simple_types()
     );
 }
 add_action('init', 'cykelnord_register_simple_types');
+
+// Visar enbart de anpassade fälten i adminpanelen för de olika typerna av inlägg och sidor
+function cykelnord_filter_custom_field_keys($keys, $post)
+{
+    if (! $post) {
+        return $keys;
+    }
+
+    // Fält som bara visas på cykelresor
+    if ($post->post_type === 'cykelresa') {
+        return array(
+            'badge',
+            'distance',
+            'elevation',
+            'price',
+            'featured',
+        );
+    }
+
+    // Fält som bara visas på poster för mekarskolan med datum och antal platser
+    if ($post->post_type === 'workshop') {
+        return array(
+            'workshop_date',
+            'workshop_spots',
+        );
+    }
+
+    // Vanliga inlägg och nyheter utan egna anpassade fält
+    if ($post->post_type === 'post') {
+        return array();
+    }
+
+    // Specifika undersidor samt startsidan
+    if ($post->post_type === 'page') {
+        if ((int) get_option('page_on_front') === (int) $post->ID) {
+            return array(
+                'hero_heading',
+                'hero_text',
+                'about_heading',
+                'about_content',
+                'about_eyebrow',
+                'trips_eyebrow',
+                'trips_heading',
+                'trips_intro',
+                'workshops_heading',
+                'workshops_text',
+                'workshops_dates_heading',
+            );
+        }
+
+        // På sidan mekarskola finns dessa fält
+        if ($post->post_name === 'mekarskola') {
+            return array(
+                'header_eyebrow',
+                'header_heading',
+                'header_intro',
+                'workshops_eyebrow',
+                'workshops_heading',
+                'workshops_text',
+                'workshops_dates_heading',
+            );
+        }
+
+        // Övriga sidor utan egna fält
+        return array();
+    }
+
+    return $keys;
+}
+add_filter('postmeta_form_keys', 'cykelnord_filter_custom_field_keys', 10, 2);

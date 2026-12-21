@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Sidfot för CykelNord.
+ * Sidfot för cykelnord
  */
 ?>
 <!-- Sidfoten -->
@@ -61,7 +61,7 @@
                 </address>
             </section>
         </div>
-        <!-- Copyright med året samt cykelnord -->
+        <!-- Copyright med nuvarande år samt cykelnord -->
         <div class="footer-bottom">
             <p>&copy; <?php echo esc_html(wp_date('Y')); ?> CykelNord.</p>
         </div>
