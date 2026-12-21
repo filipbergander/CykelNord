@@ -12,7 +12,6 @@
                 <h2>CykelNord<span class="footer-span" aria-hidden="true">.</span></h2>
                 <p>Guidade cykelresor, turer och mekarskola i Sverige och Europa.</p>
             </section>
-
             <!-- Länkar till Utforska -->
             <section class="footer-section">
                 <h2 id="footer-explore">Utforska</h2>
@@ -36,6 +35,7 @@
             <!-- Länkar till villkor -->
             <section class="footer-section">
                 <h2 id="footer-terms">Villkor</h2>
+                <!-- Namngav den till footer-terms för länkarna under Villkor -->
                 <?php if (has_nav_menu('footer-terms')) : ?>
                     <nav class="footer-nav" aria-labelledby="footer-terms">
                         <?php
@@ -67,7 +67,6 @@
         </div>
     </div>
 </footer>
-
 <?php wp_footer(); ?>
 </body>
 

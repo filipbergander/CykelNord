@@ -1317,6 +1317,10 @@ img {
     padding-top: 1rem;
 }
 
+.footer-section h3 {
+    line-height: 0.8;
+}
+
 
 /* Visar inte overlayen till en början */
 
