@@ -1379,6 +1379,46 @@ img {
 }
 
 
+/* Sidnavigering, paginering, på nyhetssidan */
+
+.pagination {
+    margin-top: 3rem;
+    /* Margin uppåt för att göra pagineringen tydligare */
+}
+
+
+/* Centrerar sidnumren och länk till nästa/föregående sida */
+
+.pagination .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+
+/* Själva numret och dess länk */
+
+.pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.pagination .page-numbers.current {
+    font-weight: 700;
+    border-color: currentColor;
+}
+
+
 /* Lägg till om du inte redan har klassen i din CSS */
 
 .screen-reader-text {

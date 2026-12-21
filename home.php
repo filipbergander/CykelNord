@@ -82,6 +82,17 @@ if ($posts_page_id > 0) {
                         </article>
                     <?php endwhile; ?>
                 </div>
+                <!-- Paginering av nyhetsposter, om det finns många över 5 -->
+                <?php
+                the_posts_pagination(
+                    array(
+                        'mid_size'           => 1,
+                        'prev_text'          => 'Föregående',
+                        'next_text'          => 'Nästa',
+                        'screen_reader_text' => 'Sidnavigering för nyheter',
+                    )
+                );
+                ?>
             <?php else : ?>
                 <p>Det finns inga nyheter publicerade ännu.</p>
             <?php endif; ?>
