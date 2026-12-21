@@ -24,17 +24,30 @@ get_header();
             if ($elevation !== '') {
                 $meta_parts[] = esc_html($elevation);
             }
+
+            $trips_url = home_url('/cykelresor-turer/');
     ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
                 <!-- Utvald bild och snabbinformation om cykelresan -->
                 <section class="section section-surface">
+                    <div class="container">
+                        <!-- Navigering för brödsmulor -->
+                        <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
+                            <ol>
+                                <li>
+                                    <a href="<?php echo esc_url(home_url('/')); ?>">Hem</a>
+                                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                                </li>
+                                <li>
+                                    <a href="<?php echo esc_url($trips_url); ?>">Cykelresor &amp; turer</a>
+                                    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+                                </li>
+                                <li aria-current="page"><?php the_title(); ?></li>
+                            </ol>
+                        </nav>
+                    </div>
                     <div class="container grid-2 trip-hero">
                         <div class="trip-header">
-                            <!-- Tillbaka-knapp till alla cykelresor -->
-                            <a href="<?php echo esc_url(home_url('/cykelresor-turer/')); ?>" class="text-link">
-                                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-                                <span class="text-link-label">Alla cykelresor &amp; turer</span>
-                            </a>
                             <!-- Om en badge lagts till för typ av cykelresan så visas det -->
                             <?php if ($badge !== '') : ?>
                                 <span class="badge"><?php echo esc_html($badge); ?></span>
@@ -69,6 +82,13 @@ get_header();
                         <div class="trip-content">
                             <h2 id="trip-about-heading" class="trip-details-heading">Om resan</h2>
                             <?php the_content(); ?>
+                            <div class="trip-footer">
+                                <!-- Tillbaka-länk till alla cykelresor -->
+                                <a href="<?php echo esc_url($trips_url); ?>" class="text-link">
+                                    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                                    <span class="text-link-label">Alla cykelresor &amp; turer</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </section>
