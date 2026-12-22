@@ -1492,9 +1492,6 @@ a.badge:focus-visible {
     border-color: currentColor;
 }
 
-
-/* Lägg till om du inte redan har klassen i din CSS */
-
 .screen-reader-text {
     position: absolute;
     width: 1px;
