@@ -73,7 +73,7 @@ function cykelnord_register_simple_types()
 add_action('init', 'cykelnord_register_simple_types');
 
 // Visar enbart de anpassade fälten i adminpanelen för de olika typerna av inlägg och sidor
-function cykelnord_filter_custom_field_keys(string $keys, object $post)
+function cykelnord_filter_custom_field_keys($keys, $post)
 {
     if (! $post) {
         return $keys;
