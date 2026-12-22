@@ -134,6 +134,15 @@ function cykelnord_filter_custom_field_keys($keys, $post)
             );
         }
 
+
+        // På sidan kontakt finns dessa fält
+        if ($post->post_name === 'kontakt') {
+            return array(
+                'contact_email',
+                'contact_phone',
+                'contact_address',
+            );
+        }
         // Övriga sidor utan egna fält
         return array();
     }
