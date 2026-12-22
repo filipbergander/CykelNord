@@ -1,6 +1,6 @@
 # Projektuppgift | Webbutveckling för WordPress
 
-## Webbplats genom Wordpress för fiktivt cykelföretag som erbjuder cykelresor i Sverige och Europa, CykelNord
+## Webbplats genom Wordpress för fiktivt cykelföretag som erbjuder cykelresor i Sverige | CykelNord
 
 Webbplatsens sidor:
 

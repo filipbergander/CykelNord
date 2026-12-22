@@ -10,7 +10,7 @@
         <div class="footer-grid footer-top">
             <section class="footer-section">
                 <h2>CykelNord<span class="footer-span" aria-hidden="true">.</span></h2>
-                <p>Guidade cykelresor, turer och mekarskola i Sverige och Europa.</p>
+                <p>Guidade cykelresor, turer och mekarskola i Sverige.</p>
             </section>
             <!-- Länkar till Utforska -->
             <section class="footer-section">

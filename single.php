@@ -42,6 +42,19 @@ get_header();
                                     <?php echo esc_html(get_the_date('j F Y')); ?>
                                 </time>
                             </p>
+                            <!-- Kategorier -->
+                            <?php
+                            $categories = get_the_category();
+                            if (! empty($categories)) :
+                            ?>
+                                <div class="post-categories">
+                                    <?php foreach ($categories as $category) : ?>
+                                        <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>" class="badge">
+                                            <?php echo esc_html($category->name); ?>
+                                        </a>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </section>

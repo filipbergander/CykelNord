@@ -79,7 +79,7 @@ get_header();
                     <dl class="fact-list">
                         <div class="fact-item">
                             <dt>Bas</dt>
-                            <dd>Sundsvall (turer i Sverige &amp; Europa)</dd>
+                            <dd>Sundsvall (turer i Sverige)</dd>
                         </div>
                         <div class="fact-item">
                             <dt>Cykling</dt>

@@ -14,10 +14,10 @@ $theme_uri = get_template_directory_uri();
             the_post();
             // Alla anpassade fält på startsidan, går även att skriva dynamiskt genom custom-fields i wp-admin annars default-värde likt nedan
             $page_id                 = get_the_ID();
-            $hero_heading            = get_post_meta($page_id, 'hero_heading', true) ?: 'Cykelresor och cykelturer i Sverige och Europa';
+            $hero_heading            = get_post_meta($page_id, 'hero_heading', true) ?: 'Cykelresor och cykelturer i Sverige';
             $hero_text               = get_post_meta($page_id, 'hero_text', true) ?: 'Upptäck guidade turer på landsväg, gravel och MTB eller lär dig serva din egen cykel i vår mekarskola.';
             $about_heading           = get_post_meta($page_id, 'about_heading', true) ?: 'Fler fina dagar i sadeln';
-            $about_text              = get_post_meta($page_id, 'about_content', true) ?: 'Vi erbjuder guidade cykelresor, cykelturer och inspiration för cyklister i Sverige och Europa. Oavsett om du är nybörjare eller erfaren cyklist, har vi något för dig. Upptäck nya miljöer och äventyr på två hjul!';
+            $about_text              = get_post_meta($page_id, 'about_content', true) ?: 'Vi erbjuder guidade cykelresor, cykelturer och inspiration för cyklister i Sverige. Oavsett om du är nybörjare eller erfaren cyklist, har vi något för dig. Upptäck nya miljöer och äventyr på två hjul!';
             $about_eyebrow            = get_post_meta($page_id, 'about_eyebrow', true) ?: 'Om CykelNord';
             $trips_eyebrow           = get_post_meta($page_id, 'trips_eyebrow', true) ?: 'Våra guidade turer';
             $trips_heading           = get_post_meta($page_id, 'trips_heading', true) ?: 'Utvalda cykelresor';
@@ -78,7 +78,7 @@ $theme_uri = get_template_directory_uri();
                     <div>
                         <p class="eyebrow"><?php echo esc_html($about_eyebrow); ?></p>
                         <h2><?php echo esc_html($about_heading); ?></h2>
-                        <p><?php echo esc_html($about_text); ?></p>
+                        <?php echo wpautop(esc_html($about_text)); ?>
                         <a href="<?php echo esc_url(home_url('/om-oss/')); ?>" class="text-link">
                             <span class="text-link-label">Läs mer om CykelNord</span>
                             <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
@@ -197,7 +197,7 @@ $theme_uri = get_template_directory_uri();
             <section class="section section-dark">
                 <div class="container workshop-layout">
                     <div>
-                        <p class="eyebrow">Mekarskola</p>
+                        <p class="eyebrow"><?php echo esc_html($workshops_eyebrow); ?></p>
                         <h2><?php echo esc_html($workshops_heading); ?></h2>
                         <p class="workshop-text"><?php echo esc_html($workshops_text); ?></p>
                         <a href="<?php echo esc_url(home_url('/mekarskola/')); ?>" class="btn btn-primary">
@@ -320,6 +320,16 @@ $theme_uri = get_template_directory_uri();
                     </div>
                 </div>
             </section>
+            <!-- Text som läggs in via wp-admin för att förbättra SEO samt extra info -->
+            <?php if (trim(wp_strip_all_tags(get_the_content())) !== '') : ?>
+                <section class="section section-surface">
+                    <div class="container">
+                        <div class="entry-content reading-width">
+                            <?php the_content(); ?>
+                        </div>
+                    </div>
+                </section>
+            <?php endif; ?>
     <?php
         endwhile;
     endif;
