@@ -653,7 +653,11 @@ img {
 }
 
 
-/* Header och innehåll för enskilda cykelresor */
+/* Header och innehåll för enskilda cykelresor på deras egna sidor */
+
+.trip-hero {
+    align-items: center;
+}
 
 .trip-header {
     display: flex;
@@ -664,6 +668,17 @@ img {
 
 .trip-header>* {
     margin: 0;
+}
+
+
+/* Gör bilden för de enskilda cykelresorna lite mindre */
+
+.trip-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
 }
 
 
