@@ -458,12 +458,12 @@ img {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
-    align-items: center;
 }
 
 .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: var(--gap);
 }
 
@@ -533,18 +533,32 @@ img {
     height: auto;
 }
 
-.card-body .badge,
+
+/* Ingen marginal uppåt så att badges mellan kort hamnar på samma höjd */
+
+.card-body .badge {
+    align-self: flex-start;
+    margin-top: 0;
+}
+
+
+/* Knappen trycks ned längst ned i kortet */
+
 .card-body>.btn {
     align-self: flex-start;
     margin-top: auto;
 }
 
-.card-body h2 {
+
+/* Priset ovanför knappen i kort på den egna sidan för cykelresor  */
+
+.card-body .trip-price {
+    margin-top: auto;
     margin-bottom: 0;
 }
 
-.card-body>.btn {
-    margin-top: auto;
+.card-body .trip-price+.btn {
+    margin-top: 0.5rem;
 }
 
 
@@ -554,7 +568,9 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-self: stretch;
     margin-top: auto;
     padding-top: 0.5rem;
 }
@@ -562,7 +578,8 @@ img {
 
 /* Prisdetaljer */
 
-.card-price {
+.card-price,
+.trip-price {
     font-family: var(--font-heading);
     font-size: var(--text-h4);
     font-weight: 700;
@@ -585,6 +602,8 @@ img {
 .card-body {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
     flex: 1;
     gap: 0.375rem;
     padding: 1.25rem;
@@ -593,8 +612,9 @@ img {
 }
 
 
-/* Kortens rubriker och text */
+/* Kortens rubriker och brödtext */
 
+.card-body h2,
 .card-body h3 {
     margin: 0;
     line-height: 1.15;

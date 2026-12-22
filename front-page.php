@@ -243,7 +243,7 @@ $theme_uri = get_template_directory_uri();
                                     // Kontrollerar att datumet är med formatet ÅÅÅÅ-MM-DD och gör det läsbart som t.ex 15 januari
                                     $formatted_date = $workshop_date;
                                     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $workshop_date)) {
-                                        $timestamp = strtotime($workshop_date . ' 12:00:00');// Klockslaget 12 läggs till för att undvika tidszonsförskjutning
+                                        $timestamp = strtotime($workshop_date . ' 12:00:00'); // Klockslaget 12 läggs till för att undvika tidszonsförskjutning
 
                                         if ($timestamp !== false) {
                                             $formatted_date = wp_date('j F', $timestamp);
@@ -285,7 +285,7 @@ $theme_uri = get_template_directory_uri();
                                 'ignore_sticky_posts' => true,
                             )
                         );
-
+                        // Om det finns publicerade nyheter så skrivs de ut
                         if ($latest_news->have_posts()) :
                             while ($latest_news->have_posts()) :
                                 $latest_news->the_post();
@@ -295,12 +295,13 @@ $theme_uri = get_template_directory_uri();
                                     <?php if (has_post_thumbnail()) : ?>
                                         <?php the_post_thumbnail('cykelnord-card', array('loading' => 'lazy')); ?>
                                     <?php endif; ?>
+                                    <!-- Skriver ut datum och titel -->
                                     <div class="card-body">
                                         <time datetime="<?php echo esc_attr(get_the_date('Y-m-d')); ?>" class="meta-text">
                                             <?php echo esc_html(get_the_date('j F Y')); ?>
                                         </time>
                                         <h3><?php the_title(); ?></h3>
-                                        
+                                        <!-- Excerpt samt knapp för att läsa mer -->
                                         <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 18, '...')); ?></p>
                                         <a href="<?php the_permalink(); ?>" class="btn btn-secondary" aria-label="<?php echo esc_attr('Läs mer om ' . get_the_title()); ?>">
                                             Läs mer
