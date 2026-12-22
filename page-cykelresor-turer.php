@@ -62,8 +62,39 @@ get_header();
                     );
 
                     if ($trips_query->have_posts()) :
+                        $categories = array();
+                        $trip_count = count($trips_query->posts); // Hämtar in hur många poster som finns
+
+                        // Hämtar de unika cykelkategorierna från badges och sparar ned det i slugen
+                        foreach ($trips_query->posts as $trip_post) {
+                            $badge = trim((string) get_post_meta($trip_post->ID, 'badge', true));
+                            if ($badge !== '') {
+                                $slug = sanitize_title($badge);
+                                if (! isset($categories[$slug])) {
+                                    $categories[$slug] = $badge;
+                                }
+                            }
+                        }
+
+                        asort($categories, SORT_NATURAL | SORT_FLAG_CASE); // Sorterar kategorierna i alfabetisk ordning
+                        $status_text = $trip_count === 1 ? 'Visar 1 cykelresa' : 'Visar ' . $trip_count . ' cykelresor'; // Sätter texten och antalet för cykelresorna som visas nu 
                     ?>
-                        <div class="grid-3">
+                        <div class="filter-header">
+                            <?php if (! empty($categories)) : ?>
+                                <!-- Knappar för att filtrera cykelresor efter kategori -->
+                                <div role="group" class="filter-bar" aria-label="Filtrera på cykelresor efter kategori">
+                                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Alla</button>
+                                    <!-- Skriver ut kategorierna som knappar -->
+                                    <?php foreach ($categories as $slug => $label) : ?>
+                                        <button type="button" class="filter-btn" data-filter="<?php echo esc_attr($slug); ?>" aria-pressed="false"><?php echo esc_html($label); ?></button>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                            <!-- Statusfält som visar hur många cykelresor som visas just nu -->
+                            <p id="filter-status" class="meta-text" aria-live="polite"><?php echo esc_html($status_text); ?></p>
+                        </div>
+                        <!-- Grid med alla cykelresor som loopas igenom -->
+                        <div class="grid-3 section-cards" id="trips-grid">
                             <?php
                             while ($trips_query->have_posts()) :
                                 // Hämtar in data om respektive cykelresa för att skriva ut i korten
@@ -71,6 +102,7 @@ get_header();
                                 $trip_id        = get_the_ID();
                                 $raw_trip_title = (string) get_post_field('post_title', $trip_id, 'raw');
                                 $badge          = trim((string) get_post_meta($trip_id, 'badge', true));
+                                $badge_slug     = $badge !== '' ? sanitize_title($badge) : '';
                                 $distance       = trim((string) get_post_meta($trip_id, 'distance', true));
                                 $elevation      = trim((string) get_post_meta($trip_id, 'elevation', true));
                                 $price          = trim((string) get_post_meta($trip_id, 'price', true));
@@ -89,7 +121,8 @@ get_header();
                                     $excerpt = html_entity_decode(wp_strip_all_tags(get_the_excerpt()), ENT_QUOTES, 'UTF-8');
                                 }
                             ?>
-                                <article <?php post_class('card'); ?>>
+                                <!-- Respektive kort för varje cykelresa -->
+                                <article <?php post_class('card'); ?><?php echo $badge_slug !== '' ? ' data-category="' . esc_attr($badge_slug) . '"' : ''; ?>>
                                     <!-- Bild för turen -->
                                     <?php if (has_post_thumbnail()) : ?>
                                         <?php the_post_thumbnail('cykelnord-card'); ?>

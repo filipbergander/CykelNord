@@ -599,6 +599,13 @@ img {
     overflow: hidden;
 }
 
+
+/* Bilder som får attributet hidden visas inte, för filtreringen av cykelresor */
+
+.card[hidden] {
+    display: none;
+}
+
 .card-body {
     display: flex;
     flex-direction: column;

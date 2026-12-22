@@ -6,8 +6,7 @@
 get_header();
 ?>
 <main>
-     <?php
-     if (have_posts()) : ?>
+     <?php if (have_posts()) : ?>
         <?php
         while (have_posts()) :
             the_post();
@@ -18,11 +17,10 @@ get_header();
             <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
                 <ol>
                     <li>
-                              <a href="<?php echo esc_url(home_url('/')); ?>">Hem</a>
+                        <a href="index.html">Hem</a>
                         <span class="breadcrumb-separator" aria-hidden="true">/</span>
                     </li>
-                      <!-- Nuvarande sida -->
-                <li aria-current="page"><?php echo esc_html(the_title()); ?></li>
+                    <li aria-current="page"></li>
                 </ol>
             </nav>
             <p class="eyebrow">Om oss</p>
@@ -32,8 +30,6 @@ get_header();
                 </div>
         </div>
     </section>
-            <?php endwhile; ?>
-    <?php endif; ?>
     <!-- Loopar -->
             <!-- Omformar med article-element samt id och klass-->
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
@@ -44,6 +40,8 @@ get_header();
                     <?php the_content(); ?>
                 </div>
             </article>
+        <?php endwhile; ?>
+    <?php endif; ?>
     </div>
 </main>
 <!-- Skriver ut sidfoten -->
