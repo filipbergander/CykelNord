@@ -3,6 +3,17 @@
 /**
  * Sidfot för cykelnord
  */
+
+/* Hämtar kontaktuppgifterna från kontaktsidan för att kunna visa dem i sidfoten, ändras kontaktuppgifterna på kontaktsidan så ändras de även i sidfoten
+ Slipper behöva ändra kontaktuppgifterna på flera ställen */
+$contact_page  = get_page_by_path('kontakt');
+$contact_id    = $contact_page ? $contact_page->ID : 0;
+
+// Använder variabler till kontaktuppgifterna vilka hämtas från kontaktsidan, har inga angetts finns defaultvärden i koden nedan
+$footer_email  = ($contact_id ? trim((string) get_post_meta($contact_id, 'contact_email', true)) : '') ?: 'info@cykelnord.se';
+$footer_phone  = ($contact_id ? trim((string) get_post_meta($contact_id, 'contact_phone', true)) : '') ?: '0771-23 45 67';
+$phone_href    = preg_replace('/[^0-9+]/', '', $footer_phone);
+
 ?>
 <!-- Sidfoten -->
 <footer class="site-footer">
@@ -52,12 +63,12 @@
                     </nav>
                 <?php endif; ?>
             </section>
-            <!-- Kontaktuppgifterna -->
+            <!-- Kontaktuppgifterna, dynamiska och hämtas via kontaktsidans anpassade fält i adminpanelen -->
             <section class="footer-section">
                 <h2>Kontakt</h2>
                 <address class="footer-contact">
-                    <p>E-post: <a href="mailto:info@cykelnord.se" aria-label="E-post: info@cykelnord.se">info@cykelnord.se</a></p>
-                    <p>Telefon: <a href="tel:+46771234567" aria-label="Telefon: 0771-23 45 67">0771-23 45 67</a></p>
+                    <p>E-post: <a href="<?php echo esc_url('mailto:' . $footer_email); ?>" aria-label="<?php echo esc_attr('E-post: ' . $footer_email); ?>"><?php echo esc_html($footer_email); ?></a></p>
+                    <p>Telefon: <a href="<?php echo esc_url('tel:' . $phone_href); ?>" aria-label="<?php echo esc_attr('Telefon: ' . $footer_phone); ?>"><?php echo esc_html($footer_phone); ?></a></p>
                 </address>
             </section>
         </div>

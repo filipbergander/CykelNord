@@ -72,8 +72,8 @@ $theme_uri = get_template_directory_uri();
                     </div>
                 </div>
             </section>
-            <!-- Widget under hero med eventuell information -->
-            <?php if (is_active_sidebar('home-notice')) : ?>
+            <!-- Widget under hero med eventuell information, går att justera i adminpanelen -->
+            <?php if (get_theme_mod('cykelnord_show_home_notice', true) && is_active_sidebar('home-notice')) : ?>
                 <section class="section section-surface home-notice" aria-label="Aktuell information">
                     <div class="container">
                         <?php dynamic_sidebar('home-notice'); ?>

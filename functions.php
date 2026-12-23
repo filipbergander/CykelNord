@@ -72,7 +72,7 @@ function cykelnord_register_simple_types()
 }
 add_action('init', 'cykelnord_register_simple_types');
 
-// Widget för sidfot och allmän information på startsidan
+// Widget för allmän information på startsidan under hero, som administreras via adminpanelen
 function cykelnord_widgets_init()
 {
     register_sidebar(
@@ -89,6 +89,36 @@ function cykelnord_widgets_init()
 }
 add_action('widgets_init', 'cykelnord_widgets_init');
 
+// Gör det möjligt att visa eller dölja widgeten via adminpanelen under Utseende -> Anpassa -> Startsida - informationspuff under hero
+function cykelnord_customize_home_notice($wp_customize)
+{
+    // Lägger till puffen som ett eget menyval i adminpanelen under Utseende -> Anpassa
+    $wp_customize->add_section(
+        'cykelnord_home_notice_section',
+        array(
+            'title'    => 'Startsida - informationspuff under hero',
+            'priority' => 30,
+        )
+    );
+    // Lägger till inställningen för att visa eller inte visa widgeten på startsidan
+    $wp_customize->add_setting(
+        'cykelnord_show_home_notice',
+        array(
+            'default'           => true,
+            'sanitize_callback' => 'wp_validate_boolean',
+        )
+    );
+    // Kontroll för att visa eller inte visa widgeten på startsidan
+    $wp_customize->add_control(
+        'cykelnord_show_home_notice',
+        array(
+            'label'   => 'Visa informationsrutan under hero',
+            'section' => 'cykelnord_home_notice_section',
+            'type'    => 'checkbox',
+        )
+    );
+}
+add_action('customize_register', 'cykelnord_customize_home_notice');
 
 // Visar enbart de anpassade fälten i adminpanelen för de olika typerna av inlägg och sidor
 function cykelnord_filter_custom_field_keys($keys, $post)
