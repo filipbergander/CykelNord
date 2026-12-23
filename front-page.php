@@ -72,6 +72,14 @@ $theme_uri = get_template_directory_uri();
                     </div>
                 </div>
             </section>
+            <!-- Widget under hero med eventuell information -->
+            <?php if (is_active_sidebar('home-notice')) : ?>
+                <section class="section section-surface home-notice" aria-label="Aktuell information">
+                    <div class="container">
+                        <?php dynamic_sidebar('home-notice'); ?>
+                    </div>
+                </section>
+            <?php endif; ?>
             <!-- Intro till företaget -->
             <section class="section about-intro">
                 <div class="container grid-2">

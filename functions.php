@@ -72,6 +72,24 @@ function cykelnord_register_simple_types()
 }
 add_action('init', 'cykelnord_register_simple_types');
 
+// Widget för sidfot och allmän information på startsidan
+function cykelnord_widgets_init()
+{
+    register_sidebar(
+        array(
+            'name'          => 'Startsida - informationsruta under hero',
+            'id'            => 'home-notice',
+            'description'   => 'Visas mellan hero och intro på startsidan. Om den är tom visas den inte.',
+            'before_widget' => '<div class="home-notice-widget">',
+            'after_widget'  => '</div>',
+            'before_title'  => '<h2>',
+            'after_title'   => '</h2>',
+        )
+    );
+}
+add_action('widgets_init', 'cykelnord_widgets_init');
+
+
 // Visar enbart de anpassade fälten i adminpanelen för de olika typerna av inlägg och sidor
 function cykelnord_filter_custom_field_keys($keys, $post)
 {
