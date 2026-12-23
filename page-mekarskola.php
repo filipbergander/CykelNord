@@ -22,9 +22,6 @@ get_header();
             $header_heading = trim((string) get_post_meta($page_id, 'header_heading', true));
             // Introtexten som visas under rubriken
             $header_intro = trim((string) get_post_meta($page_id, 'header_intro', true));
-            if ($header_intro === '') {
-                $header_intro = 'Lär dig serva, justera och meka med din cykel. Vi erbjuder kurser i mindre grupper med verktyg och personlig handledning på plats.';
-            }
             // Lilla texten, ögonbryn, ovanför rubriken
             $workshops_eyebrow = trim((string) get_post_meta($page_id, 'workshops_eyebrow', true));
             if ($workshops_eyebrow === '') {
@@ -62,12 +59,17 @@ get_header();
                         <div>
                             <!-- Huvudrubriken och introtexten för sidan -->
                             <p class="eyebrow"><?php echo esc_html($header_eyebrow); ?></p>
+                            <!-- Rubriken om den har fyllts i via anpassade fält i wp-admin -->
                             <?php if ($header_heading !== '') : ?>
                                 <h1><?php echo esc_html($header_heading); ?></h1>
+                                <!-- Annars visas sidans titel som rubrik -->
                             <?php else : ?>
                                 <h1><?php the_title(); ?></h1>
                             <?php endif; ?>
-                            <p><?php echo esc_html($header_intro); ?></p>
+                            <!-- Introtexten om den har fyllts i via anpassade fält i wp-admin -->
+                            <?php if ($header_intro !== '') : ?>
+                                <p><?php echo esc_html($header_intro); ?></p>
+                            <?php endif; ?>
                         </div>
                         <!-- Knapp för att skrolla ned till FAQ -->
                         <a href="#faq" class="btn btn-secondary page-jump-link">
@@ -77,17 +79,6 @@ get_header();
                     </div>
                 </div>
             </section>
-            <?php if (trim(get_the_content()) !== '') : ?>
-                <!-- Intro med information om mekarskolan, vilket administreras via wp-admin -->
-                <section class="section">
-                    <div class="container">
-                        <div class="entry-content">
-                            <?php the_content(); ?>
-                        </div>
-                    </div>
-                </section>
-            <?php endif; ?>
-
             <!-- Datum för kommande mekarkurser -->
             <section class="section section-dark">
                 <div class="container workshop-layout">
@@ -156,7 +147,7 @@ get_header();
                                     </li>
                                 <?php
                                 endwhile;
-                            // 
+                                // Återställer postdata efter wp_query()
                                 wp_reset_postdata();
                                 ?>
                             </ul>
@@ -167,32 +158,16 @@ get_header();
                     </div>
                 </div>
             </section>
-            <!-- FAQ om mekarskolan -->
-            <section id="faq" class="section section-surface">
-                <div class="container">
-                    <p class="eyebrow">Bra att veta</p>
-                    <h2>Vanliga frågor om mekarskolan</h2>
-                    <div class="faq-list">
-                        <!-- Fråga och svar -->
-                        <details class="faq-item">
-                            <summary>Behöver jag ta med egen cykel och egna verktyg?</summary>
-                            <ul>
-                                <li><strong>Cykel:</strong> Ta gärna med din egen cykel, helst tvättad innan, så tränar du direkt på dina egna cykeldelar.</li>
-                                <li><strong>Verktyg:</strong> Alla specialverktyg, mekställ och rengöringsmedel finns att låna på plats i verkstaden.</li>
-                                <li><strong>Reservdelar:</strong> Vanliga förbrukningsdelar som slang, kedja och bromsbelägg finns att köpa vid behov.</li>
-                            </ul>
-                        </details>
-                        <!-- Fråga och svar -->
-                        <details class="faq-item">
-                            <summary>Krävs det några förkunskaper?</summary>
-                            <ul>
-                                <li><strong>Inga förkunskaper:</strong> Våra grundkurser utgår från start och kräver ingen tidigare mekerfarenhet.</li>
-                                <li><strong>Små grupper:</strong> Med högst sex deltagare per gång hinner vi anpassa genomgången efter just din cykelmodell.</li>
-                            </ul>
-                        </details>
+            <?php if (trim(get_the_content()) !== '') : ?>
+                <!-- Intro med information om mekarskolan, vilket administreras via wp-admin -->
+                <section class="section">
+                    <div class="container">
+                        <div class="entry-content">
+                            <?php the_content(); ?>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            <?php endif; ?>
     <?php
         endwhile;
     endif;

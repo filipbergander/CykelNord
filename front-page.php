@@ -322,7 +322,7 @@ $theme_uri = get_template_directory_uri();
             </section>
             <!-- Text som läggs in via wp-admin för att förbättra SEO samt extra info -->
             <?php if (trim(wp_strip_all_tags(get_the_content())) !== '') : ?>
-                <section class="section section-surface">
+                <section class="section section-surface extra-info">
                     <div class="container">
                         <div class="entry-content reading-width">
                             <?php the_content(); ?>

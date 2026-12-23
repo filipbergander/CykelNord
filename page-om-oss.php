@@ -18,7 +18,6 @@ get_header();
     ?>
             <section class="page-header">
                 <div class="container">
-
                     <!-- Navigering för brödsmulor -->
                     <nav class="breadcrumbs" aria-label="Navigering för brödsmulor">
                         <ol>
@@ -38,6 +37,7 @@ get_header();
                             <p>Vi på CykelNord arrangerar guidade cykelresor och mekkurser med utgångspunkt i Sundsvall och norra Sverige.</p>
                         </div>
                     </div>
+                </div>
             </section>
             <!-- Vad företaget har att erbjuda -->
             <section class="section">

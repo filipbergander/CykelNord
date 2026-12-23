@@ -392,7 +392,8 @@ img {
 
 /* Intro-sektionen startsidan med bild samt om oss sidan */
 
-.about-intro {
+.about-intro,
+.section-surface {
     background-color: var(--color-bg);
     align-items: center;
 }
