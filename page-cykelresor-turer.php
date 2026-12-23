@@ -33,19 +33,19 @@ get_header();
                         <div>
                             <p class="eyebrow">Guidade resor</p>
                             <h1><?php echo esc_html($page_title); ?></h1>
-                            <?php if (trim(get_the_content()) !== '') : ?>
-                                <div class="entry-content">
-                                    <?php the_content(); ?>
-                                </div>
-                            <?php else : ?>
-                                <p>Följ med oss på guidade turer på gravel, MTB och landsväg genom små grupper med lokal guide och planerade rutter.</p>
-                            <?php endif; ?>
+                            <p>Följ med oss på guidade turer på gravel, MTB och landsväg i små grupper med lokal guide och planerade rutter.</p>
                         </div>
+                        <?php if (trim(get_the_content()) !== '') : ?>
+                            <!-- Knapp för att skrolla ned till informationen under korten -->
+                            <a href="#om-turerna" class="btn btn-secondary page-jump-link">
+                                Bra att veta
+                                <span class="material-symbols-outlined icon" aria-hidden="true">arrow_downward</span>
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>
-
-            <!-- Listar alla publicerade cykelresor efter titeln i stigande ordning -->
+            <!-- Listar alla publicerade cykelresor, genom -1 för posts_per_page, efter titeln i stigande ordning -->
             <section class="section">
                 <div class="container">
                     <?php
@@ -167,6 +167,16 @@ get_header();
                     <?php endif; ?>
                 </div>
             </section>
+            <!-- Redaktörens text och SEO-innehåll från blockredigeraren i wp-admin -->
+            <?php if (trim(get_the_content()) !== '') : ?>
+                <section id="om-turerna" class="section section-surface">
+                    <div class="container">
+                        <div class="entry-content">
+                            <?php the_content(); ?>
+                        </div>
+                    </div>
+                </section>
+            <?php endif; ?>
     <?php
         endwhile;
     endif;
