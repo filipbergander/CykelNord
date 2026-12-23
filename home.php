@@ -41,14 +41,15 @@ if ($posts_page_id > 0) {
                 <div>
                     <p class="eyebrow">Från CykelNord</p>
                     <h1><?php echo esc_html($news_heading); ?></h1>
-                    <?php if ($news_intro !== '') : ?>
-                        <div class="entry-content">
-                            <?php echo apply_filters('the_content', $news_intro); ?>
-                        </div>
-                    <?php else : ?>
-                        <p>Guider, packtips och nyheter från våra turer och mekarkurser i Sundsvall.</p>
-                    <?php endif; ?>
+                    <p>Guider, packtips och nyheter från våra turer och mekarkurser i Sundsvall.</p>
                 </div>
+                <?php if ($news_intro !== '') : ?>
+                    <!-- Knapp för att skrolla ned till mer information -->
+                    <a href="#om-nyheter" class="btn btn-secondary page-jump-link">
+                        Läs mer
+                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_downward</span>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </section>
@@ -118,6 +119,17 @@ if ($posts_page_id > 0) {
             <?php endif; ?>
         </div>
     </section>
+
+    <?php if ($news_intro !== '') : ?>
+        <!-- Redaktionell text och SEO-innehåll från blockredigeraren i wp-admin -->
+        <section id="om-nyheter" class="section section-surface">
+            <div class="container">
+                <div class="entry-content">
+                    <?php echo apply_filters('the_content', $news_intro); ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 </main>
 <?php
 get_footer();
