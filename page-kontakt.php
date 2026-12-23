@@ -41,14 +41,7 @@ get_header();
                     <!-- Huvudrubriken för sidan -->
                     <p class="eyebrow">Hör av dig</p>
                     <h1><?php echo esc_html($page_title); ?></h1>
-                    <?php if (trim(wp_strip_all_tags($intro_content)) !== '') : ?>
-                    <!-- Eventuellt innehåll som administreras från wp-admin -->
-                        <div class="entry-content">
-                            <?php the_content(); ?>
-                        </div>
-                    <?php else : ?>
-                        <p>Har du frågor om en cykelresa, vill boka plats på mekarskolan eller önskar ett eget upplägg?</p>
-                    <?php endif; ?>
+                    <p>Har du frågor om en cykelresa, vill boka plats på mekarskolan eller önskar ett eget upplägg?</p>
                 </div>
             </section>
             <!-- Kontaktuppgifter + kontaktformulär -->
@@ -92,6 +85,16 @@ get_header();
                     </div>
                 </div>
             </section>
+            <?php if (trim(wp_strip_all_tags($intro_content)) !== '') : ?>
+                <!-- Eventuellt innehåll som administreras från wp-admin -->
+                <section class="section section-surface">
+                    <div class="container">
+                        <div class="entry-content">
+                            <?php the_content(); ?>
+                        </div>
+                    </div>
+                </section>
+            <?php endif; ?>
     <?php
         endwhile;
     endif;
