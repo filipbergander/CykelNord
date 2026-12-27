@@ -49,7 +49,7 @@ $news_url     = $news_page_id > 0 ? get_permalink($news_page_id) : home_url('/ny
                 </ul>
                 <!-- Länk till startsidan -->
                 <p>
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-primary">
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-secondary">
                         Till startsidan
                         <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
                     </a>

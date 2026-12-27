@@ -34,7 +34,7 @@ get_header();
                         <div>
                             <p class="eyebrow">Vilka vi är</p>
                             <h1><?php echo esc_html($page_title); ?></h1>
-                            <p>Vi på CykelNord arrangerar guidade cykelresor och mekkurser med utgångspunkt i Sundsvall och norra Sverige.</p>
+                            <p>Vi på CykelNord arrangerar guidade cykelresor och mekkurser med utgångspunkt i Sundsvall och norra Sverige. CykelNord grundades i Sundsvall av <strong>Roger Öhlin</strong>, som fortfarande leder många av våra turer och kurser i mekarskolan.</p>
                         </div>
                     </div>
                 </div>
