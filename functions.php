@@ -32,6 +32,7 @@ add_theme_support('post-thumbnails');
 
 // Lägger till bildformat för kort på cykelresor
 add_image_size('cykelnord-card', 800, 600, true);
+add_image_size('large', 1200, 900, true);
 
 
 /* Skapar så att det går att lägga till egna typer av inlägg för cykelresor och workshops
@@ -192,7 +193,9 @@ function cykelnord_filter_custom_field_keys($keys, $post)
             );
         }
         // Övriga sidor utan egna fält
-        return array();
+        return array(
+            'eyebrow',
+        );
     }
 
     return $keys;

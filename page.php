@@ -14,6 +14,7 @@ get_header();
             $page_id    = get_the_ID();
             $page_title = (string) get_post_field('post_title', $page_id, 'raw');
             $has_image  = has_post_thumbnail($page_id);
+            $eyebrow = trim((string) get_post_meta($page_id, 'eyebrow', true));
     ?>
             <section class="page-header">
                 <div class="container">
@@ -31,7 +32,13 @@ get_header();
                     <!-- Sidhuvudet med rubrik -->
                     <div class="page-header-row">
                         <div>
-                            <p class="eyebrow">CykelNord</p>
+                            <!-- Dynamiska ögonbryn från anpassade fält -->
+                            <?php if ($eyebrow !== '') : ?>
+                                <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+                                <!-- Om inget angetts för "eyebrow" i anpassade fält visas bara CykelNord -->
+                            <?php else : ?>
+                                <p class="eyebrow">CykelNord</p>
+                            <?php endif; ?>
                             <h1><?php echo esc_html($page_title); ?></h1>
                         </div>
                     </div>

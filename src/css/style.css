@@ -336,6 +336,15 @@ header {
 
 /* Widget under hero på startsidan med information som man möjligtvis vill lägga till */
 
+.home-notice-widget {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    max-width: 75ch;
+    margin: 0 auto;
+}
+
 .home-notice {
     color: #1f2937;
     padding-block: 1.25rem;
@@ -520,7 +529,7 @@ img {
 
 .container ul,
 .container ol {
-    margin: 0 0 1.25rem;
+    margin: 0.5rem 0 1.25rem;
     padding-left: 1.5rem;
     list-style-position: outside;
 }
@@ -934,8 +943,50 @@ img {
     margin: 0;
 }
 
+
+/* Ingen padding-top, innehållet förskjuts annars nedåt */
+
 .page-header+.section {
-    padding-top: 2.5rem;
+    padding-top: 0;
+}
+
+.page-split {
+    align-items: start;
+}
+
+.page-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+
+/* Template: Innehållet i en kolumn med bilden överst */
+
+.page-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.page-image-wide-wrap {
+    margin: 0;
+}
+
+
+/* Gör bilden för templaten mindre i höjd */
+
+.page-image-wide {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: cover;
+}
+
+.page-stacked-content {
+    max-width: 72ch;
 }
 
 
@@ -1994,6 +2045,12 @@ a.badge:focus-visible {
     .grid-3 {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
+    }
+    .page-stacked {
+        gap: 1.5rem;
+    }
+    .page-image-wide {
+        max-height: 300px;
     }
 }
 
