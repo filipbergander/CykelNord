@@ -6,6 +6,10 @@ Jag skapar i detta projekt en webbplats, genom WordPress, för det fiktiva före
 
 Webbplatsens syfte är att hjälpa personalen på CykelNord, genom rollerna **Admin**, **Redaktör** och **Författare**, att administrera hemsidan och kunna skapa egna nyheter, mekarkurser & guider, cykelresor samt övrigt innehåll. Anpassade fält i adminpanelen på WordPress användes även för att skapa mer dynamiskt innehåll, exempelvis för att kunna lägga till höjdmeter och pris på cykelresor.
 
+## Publicerad webbplats
+Länk: https://studenter.miun.se/~fibe2504/writeable/cykelnord
+
+
 ![Startsidan med vintertema samt widget under hero](image.png)
 
 ## Webbplatsens sidor
@@ -20,8 +24,10 @@ Webbplatsens syfte är att hjälpa personalen på CykelNord, genom rollerna **Ad
 * **Vanliga undersidor** (`page.php`, `template-column.php`, `template-image-left.php`) Mallar för att skapa nya sidor. Standardmallen har bild till höger, `template-column.php` har bilden överst och `template-image-left.php` har den till vänster. Det går också att lägga till en valfri rad (`eyebrow`) genom ett anpassat fält ovanför sidtiteln.
 * **404-sida** (`404.php`, `searchform.php`) Visas när en sida inte finns tillsammans med sökfält och länkar till andra sidor och startsidan.
 
-## Publicerad webbplats
-Länk: https://studenter.miun.se/~fibe2504/writeable/cykelnord
+## Validering och SEO
+Webbplatsen validerades först med W3C Validator för HTML och CSS och därefter med WAVE samt Axe DevTools. Jag insåg även att W3C's valideringstjänster blivit hackade och valde därför att fortsätta med andra verktyg. 
+
+SEO-optimering gjordes främst genom Yoast pluginet på WordPress.
 
 ## Reflektioner
 Att skapa en webbplats med WordPress tycker jag är utmanande men roligt. Det är enklare i början men kan vara svårare när man vill skapa mer funktionalitet och anpassning. 
