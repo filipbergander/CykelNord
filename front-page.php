@@ -5,7 +5,10 @@ Startsidan
 
 get_header();
 
+// Hämtar valt säsongstema och bildinformationen
 $theme_uri = get_template_directory_uri();
+$season  = get_theme_mod('cn_season', 'vinter');
+$hero_id = (int) get_theme_mod('sommar' === $season ? 'cn_hero_sommar' : 'cn_hero_vinter', 0);
 ?>
 <main id="main-content">
     <?php
@@ -32,11 +35,24 @@ $theme_uri = get_template_directory_uri();
             <section class="hero">
                 <picture class="hero-picture">
                     <?php
-                    $header_image = get_header_image();
-                    if ($header_image) :
-                        $header = get_custom_header();
+                    // Den valda temabilden för sommaren eller vintern skrivs ut i första hand
+                    if ($hero_id > 0) :
+                        echo wp_get_attachment_image(
+                            $hero_id,
+                            'full',
+                            false,
+                            array(
+                                'class'         => 'hero-image',
+                                'sizes'         => '100vw',
+                                'loading'       => 'eager',
+                                'fetchpriority' => 'high',
+                            )
+                        );
+                    // Om ingen säsongsbild är vald men en generell headerbild är vald i mediabiblioteket
+                    elseif (get_header_image()) :
+                        $header_image = get_header_image();
+                        $header       = get_custom_header();
                     ?>
-                        <!-- Skriver ut dynamisk header-bild om det lagts till i wp-admin -->
                         <img
                             src="<?php echo esc_url($header_image); ?>"
                             alt="Cyklister på en skogsväg i Sverige"
@@ -46,8 +62,10 @@ $theme_uri = get_template_directory_uri();
                             <?php endif; ?>
                             fetchpriority="high"
                             loading="eager">
-                        <!-- Om ingen bild valts så används standardbilden, som är sommar -->
-                    <?php else : ?>
+                    <?php
+                    // Reserverad fallback hårdkodad bild
+                    else :
+                    ?>
                         <source media="(max-width: 767px)" srcset="<?php echo esc_url($theme_uri . '/images/hero/hero-mobile.webp'); ?>" type="image/webp">
                         <source media="(max-width: 767px)" srcset="<?php echo esc_url($theme_uri . '/images/hero/hero-mobile.jpg'); ?>" type="image/jpeg">
                         <source srcset="<?php echo esc_url($theme_uri . '/images/hero/hero-desktop.webp'); ?>" type="image/webp">

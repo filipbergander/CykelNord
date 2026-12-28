@@ -10,7 +10,7 @@ get_header();
     if (have_posts()) :
         while (have_posts()) :
             the_post();
-            // Hämtar sidans ID, titel i råformat och om en utvald bild är vald
+            // Hämtar sidans ID, titel, och om en utvald bild är vald samt "eyebrows" från anpassade fält
             $page_id    = get_the_ID();
             $page_title = (string) get_post_field('post_title', $page_id, 'raw');
             $has_image  = has_post_thumbnail($page_id);

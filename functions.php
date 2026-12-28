@@ -32,11 +32,12 @@ add_theme_support('post-thumbnails');
 
 // Lägger till bildformat för kort på cykelresor
 add_image_size('cykelnord-card', 800, 600, true);
+// Bildformat för större bilder som visas i mallen template-column.php
 add_image_size('large', 1200, 900, true);
 
 
 /* Skapar så att det går att lägga till egna typer av inlägg för cykelresor och workshops
- Dyker upp i adminpanelen som egna menyer */
+ dyker upp i adminpanelen som egna menyer */
 function cykelnord_register_simple_types()
 {
     // Cykelresor
@@ -97,7 +98,7 @@ function cykelnord_customize_home_notice($wp_customize)
     $wp_customize->add_section(
         'cykelnord_home_notice_section',
         array(
-            'title'    => 'Startsida - informationspuff under hero',
+            'title'    => 'Startsida (widget) - informationspuff under hero',
             'priority' => 30,
         )
     );
@@ -201,3 +202,79 @@ function cykelnord_filter_custom_field_keys($keys, $post)
     return $keys;
 }
 add_filter('postmeta_form_keys', 'cykelnord_filter_custom_field_keys', 10, 2);
+
+// Klass på body beroende på sommar/vinter som anpassas via wp-admin 
+add_filter('body_class', function ($classes) {
+    $season = get_theme_mod('cn_season', 'vinter');
+    $classes[] = ('sommar' === $season) ? 'cn-sommar' : 'cn-vinter';
+    return $classes;
+});
+
+
+// Säkerställer att endast 'vinter' eller 'sommar' kan sparas som säsongstema
+function cykelnord_sanitize_cn_season($value)
+{
+    return ('sommar' === $value) ? 'sommar' : 'vinter';
+}
+
+
+//Lägger till val av sommar-/vintertema under Utseende -> Anpassa
+function cykelnord_register_season_customizer($wp_customize)
+{
+    // Menyvalet i Anpassaren på wp-admin för att välja mellan sommar och vintertema
+    $wp_customize->add_section('cn_season_section', array(
+        'title'    => 'Säsongstema vinter/sommar',
+        'priority' => 30,
+    ));
+    // Inställningen sparas med standardvärdet sommar
+    $wp_customize->add_setting('cn_season', array(
+        'default'           => 'sommar',
+        'sanitize_callback' => 'cykelnord_sanitize_cn_season',
+    ));
+
+    // Radioknappar för att skifta mellan säsongerna vinter/sommar
+    $wp_customize->add_control('cn_season', array(
+        'label'   => 'Valt säsongstema',
+        'section' => 'cn_season_section',
+        'type'    => 'radio',
+        'choices' => array(
+            'vinter' => 'Vinter',
+            'sommar' => 'Sommar',
+        ),
+    ));
+    // Hero-bild för vinter (sparar bildens ID från Mediabiblioteket)
+    $wp_customize->add_setting('cn_hero_vinter', array(
+        'default'           => 0,
+        'sanitize_callback' => 'absint',
+    ));
+    $wp_customize->add_control(
+        new WP_Customize_Media_Control(
+            $wp_customize,
+            'cn_hero_vinter',
+            array(
+                'label'     => 'Hero-bild (vinter)',
+                'section'   => 'cn_season_section',
+                'mime_type' => 'image',
+            )
+        )
+    );
+
+    // Hero-bild för sommar (sparar bildens ID från Mediabiblioteket)
+    $wp_customize->add_setting('cn_hero_sommar', array(
+        'default'           => 0,
+        'sanitize_callback' => 'absint',
+    ));
+    $wp_customize->add_control(
+        new WP_Customize_Media_Control(
+            $wp_customize,
+            'cn_hero_sommar',
+            array(
+                'label'     => 'Hero-bild (sommar)',
+                'section'   => 'cn_season_section',
+                'mime_type' => 'image',
+            )
+        )
+    );
+}
+// Funktionen läggs till i anpassaren på wp-admin
+add_action('customize_register', 'cykelnord_register_season_customizer');
