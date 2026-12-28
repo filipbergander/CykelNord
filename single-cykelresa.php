@@ -11,11 +11,11 @@ get_header();
         while (have_posts()) :
             the_post();
             // Hämtar data för cykelresan som lagrats i custom field på wp-admin
-            $trip_id   = get_the_ID();
-            $badge     = get_post_meta($trip_id, 'badge', true);
-            $distance  = get_post_meta($trip_id, 'distance', true);
-            $elevation = get_post_meta($trip_id, 'elevation', true);
-            $price     = get_post_meta($trip_id, 'price', true);
+            $trip_id    = get_the_ID();
+            $badge      = get_post_meta($trip_id, 'badge', true);
+            $distance   = get_post_meta($trip_id, 'distance', true);
+            $elevation  = get_post_meta($trip_id, 'elevation', true);
+            $price      = get_post_meta($trip_id, 'price', true);
             $meta_parts = array();
             // Sätter distans och höjdskillnad i arrayen om de finns, annars visas de inte på sidan
             if ($distance !== '') {
@@ -26,6 +26,8 @@ get_header();
             }
 
             $trips_url = home_url('/cykelresor-turer/');
+            // Kontrollerar om event tickets pluginet är aktiverat och om single-resan faktiskt har tillgängliga biljetter
+            $has_booking = function_exists('tribe_events_has_tickets') && tribe_events_has_tickets($trip_id);
     ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
                 <!-- Utvald bild och snabbinformation om cykelresan -->
@@ -54,7 +56,7 @@ get_header();
                             <?php endif; ?>
                             <!-- Titel på cykelresan -->
                             <h1><?php the_title(); ?></h1>
-                            <!-- Distans/höjskillnad för cykelresan om de finns och lagts till av admin -->
+                            <!-- Distans/höjdskillnad för cykelresan om de finns och lagts till av admin -->
                             <?php if (! empty($meta_parts)) : ?>
                                 <p class="meta-text"><?php echo implode(' &middot; ', $meta_parts); ?></p>
                             <?php endif; ?>
@@ -62,11 +64,24 @@ get_header();
                             <?php if ($price !== '') : ?>
                                 <p class="card-price"><?php echo esc_html($price); ?></p>
                             <?php endif; ?>
-                            <!-- Länk till kontaktsidan -->
-                            <a href="<?php echo esc_url(home_url('/kontakt/')); ?>" class="btn btn-primary">
-                                Boka eller ställ en fråga
-                                <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
-                            </a>
+                            <!-- Knappar för att boka + ställa en fråga om RSVP, event tickets finns, annars fallback-knapp till kontaktsidan -->
+                            <?php if ($has_booking) : ?>
+                                <div class="trip-cta-actions">
+                                    <a href="#boka" class="btn btn-primary">
+                                        Boka plats
+                                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_downward</span>
+                                    </a>
+                                    <a href="<?php echo esc_url(home_url('/kontakt/')); ?>" class="btn btn-secondary">
+                                        Ställ en fråga
+                                        <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
+                                    </a>
+                                </div>
+                            <?php else : ?>
+                                <a href="<?php echo esc_url(home_url('/kontakt/')); ?>" class="btn btn-primary">
+                                    Ställ en fråga
+                                    <span class="material-symbols-outlined icon" aria-hidden="true">arrow_forward</span>
+                                </a>
+                            <?php endif; ?>
                         </div>
                         <!-- Utvald bild -->
                         <?php if (has_post_thumbnail()) : ?>
