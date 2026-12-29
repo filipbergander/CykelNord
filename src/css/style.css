@@ -914,6 +914,35 @@ img {
 }
 
 
+/* Datum, plats och antal platser i kortet på enskilda mekarkurser */
+
+.workshop-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+    gap: 0.35rem 1.25rem;
+}
+
+.workshop-meta-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.workshop-meta-icon {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    line-height: 1;
+    margin-top: 0.1rem;
+    color: currentColor;
+    opacity: 0.85;
+}
+
+
 /* Datum */
 
 .date-list {
@@ -963,6 +992,47 @@ img {
     color: var(--color-light);
     overflow-wrap: break-word;
     text-align: right;
+}
+
+
+/* Länk till enskild mekarkurs, både för sommar och vintertema */
+
+.date-item .text-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    color: var(--color-light);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.date-item .text-link-label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.date-item .text-link .material-symbols-outlined {
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.date-item .text-link:hover,
+.date-item .text-link:focus-visible {
+    color: var(--color-highlight);
+}
+
+.date-item .text-link:hover .text-link-label,
+.date-item .text-link:focus-visible .text-link-label {
+    text-decoration-thickness: 2px;
+}
+
+.date-item .text-link:focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
 
@@ -2099,13 +2169,25 @@ body.error404 .page-header p:last-child {
         align-items: start;
     }
     .date-item time {
+        grid-column: 1;
         grid-row: 1 / 3;
         align-self: center;
     }
-    .date-item .meta-text {
+    .date-item h4,
+    .date-item .workshop-excerpt,
+    .date-item .meta-text,
+    .date-item .text-link {
         grid-column: 2;
+        min-width: 0;
+    }
+    .date-item .meta-text {
         max-width: none;
         text-align: left;
+    }
+    .date-item .text-link {
+        justify-self: start;
+        margin-left: 0;
+        margin-top: 0.25rem;
     }
     .grid-2 {
         grid-template-columns: minmax(0, 1fr);
@@ -2217,6 +2299,23 @@ body.error404 .page-header p:last-child {
     }
     .header-inner {
         gap: 0.5rem;
+    }
+    /* Tillåter länk och datum för mekarkurs korten att radbryts och anpassa sig för minsta skärmstorlekarna */
+    .date-item {
+        row-gap: 0.35rem;
+    }
+    .date-item time {
+        grid-row: 1;
+        align-self: start;
+    }
+    .date-item .text-link {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+    .date-item .text-link .material-symbols-outlined {
+        flex-shrink: 0;
     }
 }
 

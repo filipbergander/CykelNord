@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Mall för enskilda kurser i mekarskolan
+- Mall för enskilda kurser i mekarskolan
  */
 get_header();
 ?>
@@ -12,10 +12,10 @@ get_header();
             the_post();
             // Hämtar data för kurstillfället som lagrats i custom fields på wp-admin
             $workshop_id = get_the_ID();
-            $date        = get_post_meta($workshop_id, 'workshop_date', true);
-            $location    = get_post_meta($workshop_id, 'workshop_location', true);
-            $spots       = get_post_meta($workshop_id, 'workshop_spots', true);
-            $price       = get_post_meta($workshop_id, 'price', true);
+            $date        = trim((string) get_post_meta($workshop_id, 'workshop_date', true));
+            $location    = trim((string) get_post_meta($workshop_id, 'workshop_location', true));
+            $spots       = trim((string) get_post_meta($workshop_id, 'workshop_spots', true));
+            $price       = trim((string) get_post_meta($workshop_id, 'price', true));
 
             // Kontrollerar direkt om en kurs har någon RSVP för anmälning där datumintervallet är öppet just nu
             $has_booking = false;
@@ -28,17 +28,40 @@ get_header();
                 }
             }
 
-            $meta_parts = array();
+            // Samlar datum, plats och eventuellt antal platser med ikoner för en tydligare rad i kortet
+            $meta_items = array();
             if ($date !== '') {
-                $meta_parts[] = esc_html($date);
+                if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                    $timestamp      = strtotime($date . ' 12:00:00');
+                    $formatted_date = ($timestamp !== false) ? wp_date('j F Y', $timestamp) : $date;
+                    $date_html      = '<time datetime="' . esc_attr($date) . '">' . esc_html($formatted_date) . '</time>';
+                } else {
+                    $date_html = esc_html($date);
+                }
+
+                $meta_items[] = array(
+                    'icon' => 'calendar_today',
+                    'html' => $date_html,
+                );
             }
             if ($location !== '') {
-                $meta_parts[] = esc_html($location);
+                $meta_items[] = array(
+                    'icon' => 'location_on',
+                    'html' => esc_html($location),
+                );
             }
             // Visar antal platser lediga manuellt, enbart när RSVP bokningspluginet, inte sköter nedräkningen själv
             if (! $has_booking && $spots !== '') {
-                $spots_text   = is_numeric($spots) ? $spots . ' platser' : $spots;
-                $meta_parts[] = esc_html($spots_text);
+                if (is_numeric($spots)) {
+                    $spots_text = ((int) $spots === 1) ? '1 plats' : $spots . ' platser';
+                } else {
+                    $spots_text = $spots;
+                }
+
+                $meta_items[] = array(
+                    'icon' => 'group',
+                    'html' => esc_html($spots_text),
+                );
             }
 
             $mekarskola_url = home_url('/mekarskola/');
@@ -68,8 +91,15 @@ get_header();
                             <!-- Kurstitel -->
                             <h1><?php the_title(); ?></h1>
                             <!-- Datum, plats och eventuellt antal platser manuellt -->
-                            <?php if (! empty($meta_parts)) : ?>
-                                <p class="meta-text"><?php echo implode(' &middot; ', $meta_parts); ?></p>
+                            <?php if (! empty($meta_items)) : ?>
+                                <p class="meta-text workshop-meta">
+                                    <?php foreach ($meta_items as $item) : ?>
+                                        <span class="workshop-meta-item">
+                                            <span class="material-symbols-outlined workshop-meta-icon" aria-hidden="true"><?php echo esc_html($item['icon']); ?></span>
+                                            <?php echo $item['html']; ?>
+                                        </span>
+                                    <?php endforeach; ?>
+                                </p>
                             <?php endif; ?>
                             <!-- Om priset är satt, visa det -->
                             <?php if ($price !== '') : ?>

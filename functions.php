@@ -281,3 +281,14 @@ function cykelnord_register_season_customizer($wp_customize)
 }
 // Funktionen läggs till i anpassaren på wp-admin
 add_action('customize_register', 'cykelnord_register_season_customizer');
+
+// Tar bort den extra anmälnings-raden som event tickets lägger in via the_content
+add_action('init', function () {
+    if (class_exists('Tribe__Tickets__Tickets_View')) {
+        remove_filter(
+            'the_content',
+            array(Tribe__Tickets__Tickets_View::instance(), 'inject_link_template_the_content'),
+            9
+        );
+    }
+}, 20);

@@ -255,7 +255,7 @@ $hero_id = (int) get_theme_mod('sommar' === $season ? 'cn_hero_sommar' : 'cn_her
                                 ),
                             )
                         );
-                        // Om det finns kommande datum för mekarskolan så skrivs de ut med datum, titel och antal platser
+                        // Om det finns kommande datum för mekarskolan så skrivs de ut med datum, titel, utdrag, pris, antal platser och länk
                         if ($upcoming_workshops->have_posts()) :
                         ?>
                             <ul class="date-list">
@@ -263,9 +263,20 @@ $hero_id = (int) get_theme_mod('sommar' === $season ? 'cn_hero_sommar' : 'cn_her
                                 while ($upcoming_workshops->have_posts()) :
                                     $upcoming_workshops->the_post();
                                     $workshop_id    = get_the_ID();
-                                    // Datum och antal platser hämtas från custom fields som lagts till via adminpanelen
+                                    // Datum, antal platser och pris hämtas från custom fields som lagts till via adminpanelen
                                     $workshop_date  = trim((string) get_post_meta($workshop_id, 'workshop_date', true));
                                     $workshop_spots = trim((string) get_post_meta($workshop_id, 'workshop_spots', true));
+                                    $price          = trim((string) get_post_meta($workshop_id, 'price', true));
+                                    // Kontrollerar direkt om kursen har någon RSVP/biljett vars datumintervall är öppet just nu
+                                    $has_booking = false;
+                                    if (class_exists('Tribe__Tickets__Tickets')) {
+                                        foreach (Tribe__Tickets__Tickets::get_all_event_tickets($workshop_id) as $ticket) {
+                                            if (method_exists($ticket, 'date_in_range') && $ticket->date_in_range()) {
+                                                $has_booking = true;
+                                                break;
+                                            }
+                                        }
+                                    }
                                     // Kontrollerar att datumet är med formatet ÅÅÅÅ-MM-DD och gör det läsbart som t.ex 15 januari
                                     $formatted_date = $workshop_date;
                                     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $workshop_date)) {
@@ -275,14 +286,26 @@ $hero_id = (int) get_theme_mod('sommar' === $season ? 'cn_hero_sommar' : 'cn_her
                                             $formatted_date = wp_date('j F', $timestamp);
                                         }
                                     }
+                                    // Samlar pris och (när ingen öppen RSVP sköter platsantalet) manuellt antal platser
+                                    $meta_parts = array();
+                                    if ($price !== '') {
+                                        $meta_parts[] = esc_html($price);
+                                    }
+                                    if (! $has_booking && $workshop_spots !== '') {
+                                        $spots_text   = is_numeric($workshop_spots) ? $workshop_spots . ' platser' : $workshop_spots;
+                                        $meta_parts[] = esc_html($spots_text);
+                                    }
+                                    $cta_label = $has_booking ? 'Läs mer och boka' : 'Läs mer';
                                 ?>
-                                    <!-- Skriver ut respektive workshop -->
+                                    <!-- Skriver ut respektive workshop med länk till den enskilda kursen -->
                                     <li class="date-item">
                                         <time datetime="<?php echo esc_attr($workshop_date); ?>"><?php echo esc_html($formatted_date); ?></time>
                                         <h4><?php the_title(); ?></h4>
-                                        <?php if ($workshop_spots !== '') : ?>
-                                            <p class="meta-text"><?php echo esc_html($workshop_spots); ?></p>
-                                        <?php endif; ?>
+                                        <!-- Länk till den enskilda mekarkursen -->
+                                        <a href="<?php the_permalink(); ?>" class="text-link" aria-label="<?php echo esc_attr($cta_label . ': ' . get_the_title()); ?>">
+                                            <span class="text-link-label"><?php echo esc_html($cta_label); ?></span>
+                                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                                        </a>
                                     </li>
                                 <?php
                                 endwhile;
