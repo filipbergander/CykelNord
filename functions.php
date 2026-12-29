@@ -61,13 +61,14 @@ function cykelnord_register_simple_types()
         'workshop',
         array(
             'labels'       => array(
-                'name'          => 'Workshops',
-                'singular_name' => 'Workshop',
+                'name'          => 'Mekarkurser',
+                'singular_name' => 'Mekarkurs',
             ),
-            'public'       => false,
-            'show_ui'      => true,
+            'public'       => true,
+            'has_archive'  => false,
+            'rewrite'      => array('slug' => 'mekarkurs'),
             'menu_icon'    => 'dashicons-admin-tools',
-            'supports'     => array('title', 'editor', 'custom-fields'),
+            'supports'     => array('title', 'editor', 'excerpt', 'thumbnail', 'custom-fields'),
             'show_in_rest' => true,
         )
     );
@@ -144,6 +145,8 @@ function cykelnord_filter_custom_field_keys($keys, $post)
     if ($post->post_type === 'workshop') {
         return array(
             'workshop_date',
+            'workshop_location',
+            'price',
             'workshop_spots',
         );
     }

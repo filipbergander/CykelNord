@@ -26,8 +26,17 @@ get_header();
             }
 
             $trips_url = home_url('/cykelresor-turer/');
-            // Kontrollerar om event tickets pluginet är aktiverat och om single-resan faktiskt har tillgängliga biljetter
-            $has_booking = function_exists('tribe_events_has_tickets') && tribe_events_has_tickets($trip_id);
+
+            // Kontrollerar direkt om en cykelresa har någon RSVP för anmälning där datumintervallet är öppet just nu
+            $has_booking = false;
+            if (class_exists('Tribe__Tickets__Tickets')) {
+                foreach (Tribe__Tickets__Tickets::get_all_event_tickets($trip_id) as $ticket) {
+                    if (method_exists($ticket, 'date_in_range') && $ticket->date_in_range()) {
+                        $has_booking = true;
+                        break;
+                    }
+                }
+            }
     ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
                 <!-- Utvald bild och snabbinformation om cykelresan -->
@@ -91,7 +100,7 @@ get_header();
                         <?php endif; ?>
                     </div>
                 </section>
-                <!-- Själva innehållet som visas på sidan och administreras från wp-admin -->
+                <!-- Själva innehållet samt rsvp bokningsformuläret som visas på sidan och administreras från wp-admin -->
                 <section class="trip-details" aria-labelledby="trip-about-heading">
                     <div class="container">
                         <div class="trip-content">
